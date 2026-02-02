@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block title %}Server Error - Sign Language Generator{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 text-center">
+            <div class="error-page">
+                <h1 class="display-1 text-danger">500</h1>
+                <h2 class="mb-4">Server Error</h2>
+                <p class="lead mb-4">
+                    We're experiencing some technical difficulties. Our team has been notified and is working to fix the issue.
+                </p>
+                <div class="error-actions">
+                    <a href="{% url 'signs:home' %}" class="btn btn-primary btn-lg me-3">
+                        <i class="fas fa-home"></i> Go Home
+                    </a>
+                    <button onclick="location.reload()" class="btn btn-outline-secondary btn-lg">
+                        <i class="fas fa-redo"></i> Try Again
+                    </button>
+                </div>
+                <div class="mt-4">
+                    <p class="text-muted">
+                        If the problem persists, please try again later or contact support.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.error-page {
+    padding: 2rem 0;
+}
+
+.error-page h1 {
+    font-size: 8rem;
+    font-weight: bold;
+    opacity: 0.8;
+}
+
+.error-actions .btn {
+    margin: 0.5rem;
+}
+
+@media (max-width: 768px) {
+    .error-page h1 {
+        font-size: 4rem;
+    }
+    
+    .error-actions .btn {
+        display: block;
+        width: 100%;
+        margin: 0.5rem 0;
+    }
+}
+</style>
+{% endblock %}

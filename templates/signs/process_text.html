@@ -1,0 +1,170 @@
+{% extends 'base.html' %}
+
+{% block title %}Sign Results - Sign Language Generator{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <div class="card">
+            <div class="card-header">
+                <h2 class="text-center">Sign Language Results</h2>
+            </div>
+            <div class="card-body">
+                {% if processing_successful == True %}
+                    <!-- Display system errors if any -->
+                    {% if has_system_errors %}
+                        <div class="alert alert-warning" role="alert">
+                            <h6><i class="fas fa-exclamation-triangle"></i> System Notices</h6>
+                            <ul class="mb-0">
+                                {% for error in system_errors %}
+                                    <li>{{ error }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    {% endif %}
+                    
+                    <!-- Display input text -->
+                    <div class="mb-4">
+                        <h5>Input Text:</h5>
+                        <p class="border p-2 bg-light">{{ text_input }}</p>
+                    </div>
+                    
+                    <!-- Display processing statistics -->
+                    <div class="mb-4">
+                        <div class="row text-center">
+                            <div class="col-md-3">
+                                <strong>Total Characters:</strong><br>
+                                <span class="badge bg-primary">{{ total_characters }}</span>
+                            </div>
+                            <div class="col-md-3">
+                                <strong>Signs Found:</strong><br>
+                                <span class="badge bg-success">{{ found_signs }}</span>
+                            </div>
+                            <div class="col-md-3">
+                                <strong>Missing Signs:</strong><br>
+                                <span class="badge bg-warning">{{ missing_signs }}</span>
+                            </div>
+                            <div class="col-md-3">
+                                <strong>Success Rate:</strong><br>
+                                <span class="badge bg-info">{{ success_rate }}%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Display signs -->
+                    <div class="mb-4">
+                        <h5>Sign Language Representation:</h5>
+                        <div class="row">
+                            {% for sign_data in signs_data %}
+                                <div class="col-md-3 col-sm-4 col-6 mb-3 text-center">
+                                    <div class="card h-100 {% if sign_data.error %}border-warning{% endif %}">
+                                        <div class="card-body">
+                                            <img src="{{ sign_data.image_url }}" 
+                                                 alt="Sign for {{ sign_data.word }}" 
+                                                 class="img-fluid mb-2" 
+                                                 style="max-height: 150px;"
+                                                 onerror="this.onerror=null; this.src='/static/images/placeholder.png';"
+                                                 onload="this.style.opacity='1';"
+                                                 style="opacity: 0.9; transition: opacity 0.3s;">
+                                            <h6 class="card-title">{{ sign_data.word }}</h6>
+                                            <div class="status-info">
+                                                {% if sign_data.error %}
+                                                    <small class="text-warning">
+                                                        <i class="fas fa-exclamation-triangle"></i> {{ sign_data.error }}
+                                                    </small>
+                                                {% elif not sign_data.sign_found %}
+                                                    <small class="text-muted">
+                                                        <i class="fas fa-question-circle"></i> Sign not available
+                                                    </small>
+                                                {% elif not sign_data.has_image %}
+                                                    <small class="text-warning">
+                                                        <i class="fas fa-image"></i> Image missing
+                                                    </small>
+                                                {% else %}
+                                                    <small class="text-success">
+                                                        <i class="fas fa-check-circle"></i> Available
+                                                    </small>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    
+                {% elif processing_successful == False %}
+                    <!-- Display error message -->
+                    <div class="alert {% if system_error %}alert-danger{% else %}alert-warning{% endif %}" role="alert">
+                        <h5>
+                            <i class="fas {% if system_error %}fa-exclamation-circle{% else %}fa-exclamation-triangle{% endif %}"></i>
+                            {% if system_error %}System Error{% else %}Processing Error{% endif %}
+                        </h5>
+                        <p>{{ error_message }}</p>
+                        {% if text_input %}
+                            <hr>
+                            <p><strong>Your input:</strong> {{ text_input }}</p>
+                        {% endif %}
+                        {% if system_error %}
+                            <hr>
+                            <p class="mb-0">
+                                <small class="text-muted">
+                                    <i class="fas fa-info-circle"></i>
+                                    This error has been logged and our team has been notified. Please try again later.
+                                </small>
+                            </p>
+                        {% endif %}
+                    </div>
+                    
+                {% else %}
+                    <!-- No input provided -->
+                    <div class="alert alert-info" role="alert">
+                        <h5><i class="fas fa-info-circle"></i> No Text Provided</h5>
+                        <p>Please enter some text to convert to sign language.</p>
+                    </div>
+                {% endif %}
+                
+                <!-- Navigation buttons -->
+                <div class="text-center mt-4">
+                    <a href="{% url 'signs:home' %}" class="btn btn-primary">
+                        <i class="fas fa-home"></i> Try Another Text
+                    </a>
+                    {% if processing_successful == True %}
+                        <button class="btn btn-secondary ms-2" onclick="window.print()">
+                            <i class="fas fa-print"></i> Print Results
+                        </button>
+                    {% endif %}
+                    {% if processing_successful == False and system_error %}
+                        <button class="btn btn-outline-primary ms-2" onclick="location.reload()">
+                            <i class="fas fa-redo"></i> Retry
+                        </button>
+                    {% endif %}
+                </div>
+                
+                <!-- Character count and limits info -->
+                {% if text_input %}
+                    <div class="mt-3 text-muted small text-center">
+                        Character count: {{ character_count }} / {{ max_text_length }}
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.card.border-warning {
+    border-color: #ffc107 !important;
+}
+
+.status-info {
+    min-height: 20px;
+}
+
+@media print {
+    .btn, .alert {
+        display: none !important;
+    }
+}
+</style>
+{% endblock %}

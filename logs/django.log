@@ -1,0 +1,97 @@
+INFO 2026-01-27 18:18:40,371 autoreload 11100 8184 Watching for file changes with StatReloader
+INFO 2026-01-27 18:18:46,426 autoreload 11100 8184 C:\Users\Abhijeet\OneDrive\Desktop\deaf AI\signs\views.py changed, reloading.
+INFO 2026-01-27 18:18:51,113 autoreload 2356 20228 Watching for file changes with StatReloader
+INFO 2026-01-27 18:18:51,597 log 2356 2268 "GET / HTTP/1.1" 302 0
+INFO 2026-01-27 18:18:51,648 log 2356 2268 "GET /login/?next=/ HTTP/1.1" 200 2475
+INFO 2026-01-27 18:18:52,095 log 2356 2268 "GET /static/js/main.js HTTP/1.1" 304 0
+INFO 2026-01-27 18:18:52,181 log 2356 15508 "GET /static/css/style.css HTTP/1.1" 304 0
+INFO 2026-01-27 18:18:58,819 autoreload 2356 20228 C:\Users\Abhijeet\OneDrive\Desktop\deaf AI\signs\views.py changed, reloading.
+INFO 2026-01-27 18:19:02,246 autoreload 12268 7468 Watching for file changes with StatReloader
+INFO 2026-01-27 18:19:11,198 autoreload 12268 7468 C:\Users\Abhijeet\OneDrive\Desktop\deaf AI\signs\views.py changed, reloading.
+INFO 2026-01-27 18:19:14,047 autoreload 13640 8572 Watching for file changes with StatReloader
+INFO 2026-01-27 18:19:25,187 log 13640 15240 "POST /login/?next=/ HTTP/1.1" 302 0
+INFO 2026-01-27 18:19:25,283 log 13640 15240 "GET / HTTP/1.1" 200 2226
+INFO 2026-01-27 18:19:30,315 log 13640 15240 "POST /process-text/ HTTP/1.1" 200 2002
+INFO 2026-01-27 18:19:35,296 log 13640 15240 "GET / HTTP/1.1" 200 2226
+INFO 2026-01-27 18:19:39,698 log 13640 15240 "POST /process-text/ HTTP/1.1" 200 2002
+INFO 2026-01-27 18:19:40,635 autoreload 13640 8572 C:\Users\Abhijeet\OneDrive\Desktop\deaf AI\signs\models.py changed, reloading.
+INFO 2026-01-27 18:19:44,050 autoreload 10192 12368 Watching for file changes with StatReloader
+WARNING 2026-01-27 18:22:29,472 views 8456 2096 User registration failed with errors: <ul class="errorlist"><li>password2<ul class="errorlist" id="id_password2_error"><li>The two password fields didn’t match.</li></ul></li></ul>
+INFO 2026-01-27 18:22:31,805 views 8456 2096 New user registered: newuser
+INFO 2026-01-27 18:23:04,877 services 8456 2096 Sign found for 'world' but no image available
+INFO 2026-01-27 18:23:04,926 services 8456 2096 Sign found for 'world' but no image available
+INFO 2026-01-27 18:23:31,162 <string> 13260 11280 Testing Django logging setup
+ERROR 2026-01-27 18:23:31,162 <string> 13260 11280 Testing error logging
+INFO 2026-02-02 13:32:12,057 autoreload 6412 15508 Watching for file changes with StatReloader
+INFO 2026-02-02 13:32:37,984 log 6412 9868 "GET / HTTP/1.1" 302 0
+INFO 2026-02-02 13:32:38,493 log 6412 9868 "GET /login/?next=/ HTTP/1.1" 200 2475
+INFO 2026-02-02 13:32:38,735 log 6412 19532 "GET /static/css/style.css HTTP/1.1" 304 0
+INFO 2026-02-02 13:32:38,801 log 6412 9868 "GET /static/js/main.js HTTP/1.1" 304 0
+WARNING 2026-02-02 13:32:39,828 log 6412 9868 "GET /favicon.ico HTTP/1.1" 404 4109
+INFO 2026-02-02 13:32:40,646 log 6412 15764 "GET /static/js/main.js HTTP/1.1" 304 0
+INFO 2026-02-02 13:32:48,312 log 6412 9868 "POST /login/?next=/ HTTP/1.1" 302 0
+INFO 2026-02-02 13:32:48,427 log 6412 9868 "GET / HTTP/1.1" 200 2226
+INFO 2026-02-02 13:32:52,711 log 6412 9868 "POST /process-text/ HTTP/1.1" 200 2330
+INFO 2026-02-02 13:34:01,922 log 6412 9868 "GET / HTTP/1.1" 200 2226
+INFO 2026-02-02 13:34:05,818 log 6412 9868 "POST /process-text/ HTTP/1.1" 200 2330
+WARNING 2026-02-02 13:34:12,885 log 6412 9868 "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 4220
+INFO 2026-02-02 13:35:36,304 autoreload 6412 15508 C:\Users\Abhijeet\OneDrive\Desktop\deaf AI\signs\services.py changed, reloading.
+INFO 2026-02-02 13:35:40,156 autoreload 13900 16916 Watching for file changes with StatReloader
+INFO 2026-02-02 13:35:48,959 autoreload 13900 16916 C:\Users\Abhijeet\OneDrive\Desktop\deaf AI\signs\views.py changed, reloading.
+INFO 2026-02-02 13:35:51,594 autoreload 16804 16160 Watching for file changes with StatReloader
+INFO 2026-02-02 13:50:14,833 autoreload 12096 3480 Watching for file changes with StatReloader
+INFO 2026-02-02 13:50:27,477 log 12096 17848 "POST /process-text/ HTTP/1.1" 200 2330
+INFO 2026-02-02 13:50:30,957 log 12096 17848 "GET / HTTP/1.1" 200 2226
+INFO 2026-02-02 13:50:34,721 log 12096 17848 "POST /process-text/ HTTP/1.1" 200 2330
+INFO 2026-02-02 13:50:59,611 log 12096 17848 "POST /process-text/ HTTP/1.1" 200 2330
+INFO 2026-02-02 13:51:07,895 log 12096 17848 "GET / HTTP/1.1" 200 2226
+INFO 2026-02-02 13:51:12,163 log 12096 17848 "POST /process-text/ HTTP/1.1" 200 2330
+INFO 2026-02-02 13:52:39,065 log 12096 12224 "GET / HTTP/1.1" 200 2226
+INFO 2026-02-02 13:54:04,984 log 12096 12224 "GET / HTTP/1.1" 200 2220
+INFO 2026-02-02 13:54:10,050 log 12096 12224 "POST /process-text/ HTTP/1.1" 200 7024
+INFO 2026-02-02 13:54:10,414 log 12096 12224 "GET /static/images/placeholder.png HTTP/1.1" 200 2863
+INFO 2026-02-02 14:17:06,758 autoreload 6056 19728 Watching for file changes with StatReloader
+INFO 2026-02-02 14:17:20,691 log 6056 8644 "GET / HTTP/1.1" 200 2220
+INFO 2026-02-02 14:17:25,376 log 6056 8644 "POST /process-text/ HTTP/1.1" 200 7034
+INFO 2026-02-02 14:17:25,788 log 6056 15324 "GET /media/signs/Sign_language_I.svg HTTP/1.1" 200 12400
+INFO 2026-02-02 14:17:25,840 log 6056 8644 "GET /media/signs/Sign_language_H.svg HTTP/1.1" 200 12480
+INFO 2026-02-02 14:18:08,411 log 6056 8644 "GET / HTTP/1.1" 200 2220
+INFO 2026-02-02 14:18:17,181 log 6056 8644 "POST /process-text/ HTTP/1.1" 200 14184
+INFO 2026-02-02 14:18:17,529 log 6056 8644 "GET /media/signs/Sign_language_C.svg HTTP/1.1" 200 12459
+INFO 2026-02-02 14:18:17,661 log 6056 15324 "GET /media/signs/Sign_language_U.svg HTTP/1.1" 200 11991
+INFO 2026-02-02 14:18:17,713 log 6056 10656 "GET /media/signs/Sign_language_H.svg HTTP/1.1" 304 0
+INFO 2026-02-02 14:18:17,763 log 6056 2212 "GET /media/signs/Sign_language_I.svg HTTP/1.1" 304 0
+INFO 2026-02-02 14:18:17,820 log 6056 14344 "GET /media/signs/Sign_language_Y.svg HTTP/1.1" 200 12599
+INFO 2026-02-02 14:18:17,836 log 6056 19956 "GET /media/signs/Sign_language_T.svg HTTP/1.1" 200 12737
+INFO 2026-02-02 14:20:02,338 log 6056 19956 "GET / HTTP/1.1" 200 2220
+INFO 2026-02-02 14:20:10,611 log 6056 19956 "POST /process-text/ HTTP/1.1" 200 17051
+INFO 2026-02-02 14:20:11,120 log 6056 15324 "GET /media/signs/Sign_language_C.svg HTTP/1.1" 304 0
+INFO 2026-02-02 14:20:11,191 log 6056 14344 "GET /media/signs/Sign_language_A.svg HTTP/1.1" 200 16110
+INFO 2026-02-02 14:20:11,288 log 6056 10656 "GET /media/signs/Sign_language_R.svg HTTP/1.1" 200 11804
+INFO 2026-02-02 14:20:11,309 log 6056 19956 "GET /media/signs/Sign_language_M.svg HTTP/1.1" 200 12814
+INFO 2026-02-02 14:20:11,383 log 6056 15324 "GET /media/signs/Sign_language_H.svg HTTP/1.1" 304 0
+INFO 2026-02-02 14:20:11,452 log 6056 8644 "GET /media/signs/Sign_language_O.svg HTTP/1.1" 200 12302
+INFO 2026-02-02 14:20:11,475 log 6056 2212 "GET /media/signs/Sign_language_D.svg HTTP/1.1" 200 13275
+INFO 2026-02-02 14:20:27,177 log 6056 2212 "GET / HTTP/1.1" 200 2220
+INFO 2026-02-02 14:20:34,887 log 6056 2212 "POST /process-text/ HTTP/1.1" 200 14772
+INFO 2026-02-02 14:20:35,036 log 6056 8644 "GET /media/signs/Sign_language_U.svg HTTP/1.1" 304 0
+INFO 2026-02-02 14:20:35,179 log 6056 15324 "GET /media/signs/Sign_language_K.svg HTTP/1.1" 200 14249
+INFO 2026-02-02 14:20:35,223 log 6056 2212 "GET /media/signs/Sign_language_F.svg HTTP/1.1" 200 12830
+INFO 2026-02-02 14:25:31,504 autoreload 9836 12636 Watching for file changes with StatReloader
+INFO 2026-02-02 14:25:36,633 log 9836 20140 "GET / HTTP/1.1" 200 2220
+INFO 2026-02-02 14:25:37,211 log 9836 20140 "GET /static/css/style.css HTTP/1.1" 200 1258
+INFO 2026-02-02 14:25:37,494 log 9836 20144 "GET /static/js/main.js HTTP/1.1" 200 1954
+WARNING 2026-02-02 14:25:37,861 log 9836 20144 "GET /favicon.ico HTTP/1.1" 404 4109
+INFO 2026-02-02 14:25:47,572 log 9836 20144 "POST /process-text/ HTTP/1.1" 200 25403
+INFO 2026-02-02 14:25:47,772 log 9836 20144 "GET /media/signs/Sign_language_SPACE.svg.png HTTP/1.1" 200 3759
+INFO 2026-02-02 14:25:47,896 log 9836 20140 "GET /media/signs/Sign_language_P.svg HTTP/1.1" 200 11296
+INFO 2026-02-02 14:25:47,942 log 9836 17932 "GET /media/signs/Sign_language_L.svg HTTP/1.1" 200 13199
+INFO 2026-02-02 14:25:47,967 log 9836 20144 "GET /media/signs/Sign_language_S.svg HTTP/1.1" 200 12630
+INFO 2026-02-02 14:25:48,088 log 9836 20140 "GET /media/signs/Sign_language_A.svg HTTP/1.1" 304 0
+INFO 2026-02-02 14:25:48,107 log 9836 9812 "GET /media/signs/Sign_language_O.svg HTTP/1.1" 304 0
+INFO 2026-02-02 14:25:48,128 log 9836 20144 "GET /media/signs/Sign_language_U.svg HTTP/1.1" 304 0
+INFO 2026-02-02 14:25:48,241 log 9836 12612 "GET /media/signs/Sign_language_E.svg HTTP/1.1" 200 13274
+INFO 2026-02-02 14:25:48,328 log 9836 20144 "GET /media/signs/Sign_language_C.svg HTTP/1.1" 304 0
+INFO 2026-02-02 14:25:48,385 log 9836 9812 "GET /media/signs/Sign_language_K.svg HTTP/1.1" 304 0
+INFO 2026-02-02 14:25:48,420 log 9836 17932 "GET /media/signs/Sign_language_F.svg HTTP/1.1" 304 0
+INFO 2026-02-02 14:25:48,448 log 9836 20264 "GET /media/signs/Sign_language_H.svg HTTP/1.1" 304 0

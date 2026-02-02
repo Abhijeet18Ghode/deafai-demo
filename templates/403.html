@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}Access Forbidden - Sign Language Generator{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 text-center">
+            <div class="error-page">
+                <h1 class="display-1 text-danger">403</h1>
+                <h2 class="mb-4">Access Forbidden</h2>
+                <p class="lead mb-4">
+                    You don't have permission to access this resource. Please log in or contact support if you believe this is an error.
+                </p>
+                <div class="error-actions">
+                    {% if not user.is_authenticated %}
+                        <a href="{% url 'signs:login' %}" class="btn btn-primary btn-lg me-3">
+                            <i class="fas fa-sign-in-alt"></i> Log In
+                        </a>
+                    {% endif %}
+                    <a href="{% url 'signs:home' %}" class="btn btn-outline-primary btn-lg me-3">
+                        <i class="fas fa-home"></i> Go Home
+                    </a>
+                    <a href="javascript:history.back()" class="btn btn-outline-secondary btn-lg">
+                        <i class="fas fa-arrow-left"></i> Go Back
+                    </a>
+                </div>
+                <div class="mt-4">
+                    <p class="text-muted">
+                        If you believe you should have access to this page, please contact support.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.error-page {
+    padding: 2rem 0;
+}
+
+.error-page h1 {
+    font-size: 8rem;
+    font-weight: bold;
+    opacity: 0.8;
+}
+
+.error-actions .btn {
+    margin: 0.5rem;
+}
+
+@media (max-width: 768px) {
+    .error-page h1 {
+        font-size: 4rem;
+    }
+    
+    .error-actions .btn {
+        display: block;
+        width: 100%;
+        margin: 0.5rem 0;
+    }
+}
+</style>
+{% endblock %}
