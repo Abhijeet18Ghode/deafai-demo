@@ -157,3 +157,4 @@ INFO 2026-02-02 15:36:23,810 log 12296 16584 "GET /media/signs/Sign_language_SPA
 INFO 2026-02-02 15:36:23,828 log 12296 12196 "GET /media/signs/Sign_language_C.svg HTTP/1.1" 304 0
 INFO 2026-02-02 15:36:23,844 log 12296 9604 "GET /media/signs/Sign_language_K.svg HTTP/1.1" 304 0
 WARNING 2026-02-02 15:36:43,642 log 12296 9604 "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 4220
+INFO 2026-02-02 15:52:51,614 autoreload 14952 8480 Watching for file changes with StatReloader
