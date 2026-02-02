@@ -95,3 +95,10 @@ INFO 2026-02-02 14:25:48,328 log 9836 20144 "GET /media/signs/Sign_language_C.sv
 INFO 2026-02-02 14:25:48,385 log 9836 9812 "GET /media/signs/Sign_language_K.svg HTTP/1.1" 304 0
 INFO 2026-02-02 14:25:48,420 log 9836 17932 "GET /media/signs/Sign_language_F.svg HTTP/1.1" 304 0
 INFO 2026-02-02 14:25:48,448 log 9836 20264 "GET /media/signs/Sign_language_H.svg HTTP/1.1" 304 0
+INFO 2026-02-02 14:33:20,127 autoreload 10656 14636 Watching for file changes with StatReloader
+WARNING 2026-02-02 14:33:30,547 log 10656 19844 "GET /logout/ HTTP/1.1" 405 0
+WARNING 2026-02-02 14:33:33,386 log 10656 19844 "GET /logout/ HTTP/1.1" 405 0
+INFO 2026-02-02 14:33:37,320 log 10656 19844 "GET / HTTP/1.1" 200 2220
+WARNING 2026-02-02 14:33:39,932 log 10656 19844 "GET /logout/ HTTP/1.1" 405 0
+INFO 2026-02-02 14:34:48,404 autoreload 10656 14636 C:\Users\Abhijeet\OneDrive\Desktop\deaf AI\signs\urls.py changed, reloading.
+INFO 2026-02-02 14:34:51,338 autoreload 12296 19212 Watching for file changes with StatReloader
