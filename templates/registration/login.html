@@ -3,52 +3,140 @@
 {% block title %}Login - Sign Language Generator{% endblock %}
 
 {% block content %}
-<div class="row justify-content-center">
-    <div class="col-md-6">
-        <div class="card">
-            <div class="card-header">
-                <h3 class="text-center">Login</h3>
-            </div>
-            <div class="card-body">
+<div class="max-w-md mx-auto">
+    <!-- Header -->
+    <div class="text-center mb-8">
+        <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-2">
+            <span class="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                Welcome Back
+            </span>
+        </h1>
+        <p class="text-gray-600">Sign in to your account</p>
+    </div>
+
+    <!-- Login Card -->
+    <div class="bg-white rounded-2xl shadow-xl border border-gray-200 overflow-hidden">
+        <div class="bg-gradient-to-r from-blue-600 to-purple-600 px-6 py-4">
+            <h2 class="text-xl font-semibold text-white flex items-center justify-center">
+                <i class="fas fa-user-circle mr-2"></i>
+                Login
+            </h2>
+        </div>
+        
+        <div class="p-6">
+            <form method="post" class="space-y-6">
+                {% csrf_token %}
+                
+                <!-- Username Field -->
+                <div>
+                    <label for="{{ form.username.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                        <i class="fas fa-user mr-2 text-blue-600"></i>
+                        Username
+                    </label>
+                    <input type="text" 
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 {% if form.username.errors %}border-red-500 focus:ring-red-500{% endif %}" 
+                           id="{{ form.username.id_for_label }}" 
+                           name="username" 
+                           value="{{ form.username.value|default:'' }}"
+                           required>
+                    {% if form.username.errors %}
+                        <div class="mt-2 text-sm text-red-600">
+                            {% for error in form.username.errors %}
+                                <p class="flex items-center">
+                                    <i class="fas fa-exclamation-circle mr-1"></i>
+                                    {{ error }}
+                                </p>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+                
+                <!-- Password Field -->
+                <div>
+                    <label for="{{ form.password.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                        <i class="fas fa-lock mr-2 text-blue-600"></i>
+                        Password
+                    </label>
+                    <input type="password" 
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 {% if form.password.errors %}border-red-500 focus:ring-red-500{% endif %}" 
+                           id="{{ form.password.id_for_label }}" 
+                           name="password"
+                           required>
+                    {% if form.password.errors %}
+                        <div class="mt-2 text-sm text-red-600">
+                            {% for error in form.password.errors %}
+                                <p class="flex items-center">
+                                    <i class="fas fa-exclamation-circle mr-1"></i>
+                                    {{ error }}
+                                </p>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+                
+                <!-- Non-field errors -->
                 {% if form.non_field_errors %}
-                    <div class="alert alert-danger">
-                        {{ form.non_field_errors }}
+                    <div class="bg-red-50 border border-red-200 rounded-lg p-4">
+                        <div class="flex items-start">
+                            <i class="fas fa-exclamation-circle text-red-600 mt-1 mr-3"></i>
+                            <div class="text-red-700">
+                                {{ form.non_field_errors }}
+                            </div>
+                        </div>
                     </div>
                 {% endif %}
-                <form method="post">
-                    {% csrf_token %}
-                    <div class="mb-3">
-                        <label for="{{ form.username.id_for_label }}" class="form-label">Username</label>
-                        <input type="text" name="username" class="form-control" id="{{ form.username.id_for_label }}" 
-                               value="{{ form.username.value|default:'' }}" required>
-                        {% if form.username.errors %}
-                            <div class="text-danger mt-1">
-                                {% for error in form.username.errors %}
-                                    <small>{{ error }}</small>
-                                {% endfor %}
-                            </div>
-                        {% endif %}
-                    </div>
-                    <div class="mb-3">
-                        <label for="{{ form.password.id_for_label }}" class="form-label">Password</label>
-                        <input type="password" name="password" class="form-control" id="{{ form.password.id_for_label }}" required>
-                        {% if form.password.errors %}
-                            <div class="text-danger mt-1">
-                                {% for error in form.password.errors %}
-                                    <small>{{ error }}</small>
-                                {% endfor %}
-                            </div>
-                        {% endif %}
-                    </div>
-                    <div class="d-grid">
-                        <button type="submit" class="btn btn-primary">Login</button>
-                    </div>
-                </form>
-                <div class="text-center mt-3">
-                    <p>Don't have an account? <a href="{% url 'signs:signup' %}">Sign up here</a></p>
-                </div>
+                
+                <!-- Submit Button -->
+                <button type="submit" class="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold py-3 px-6 rounded-lg hover:from-blue-700 hover:to-purple-700 transform hover:scale-[1.02] transition-all duration-200 shadow-lg">
+                    <i class="fas fa-sign-in-alt mr-2"></i>
+                    Sign In
+                </button>
+            </form>
+            
+            <!-- Sign Up Link -->
+            <div class="mt-6 text-center">
+                <p class="text-gray-600">
+                    Don't have an account? 
+                    <a href="{% url 'signs:signup' %}" class="text-blue-600 hover:text-blue-700 font-medium transition-colors">
+                        <i class="fas fa-user-plus mr-1"></i>
+                        Create one here
+                    </a>
+                </p>
             </div>
         </div>
     </div>
+    
+    <!-- Security Note -->
+    <div class="text-center mt-6">
+        <p class="text-gray-500 text-sm flex items-center justify-center">
+            <i class="fas fa-shield-alt mr-1"></i>
+            Your account is secure and your data is protected
+        </p>
+    </div>
 </div>
+
+<script>
+// Form validation and loading state
+document.querySelector('form').addEventListener('submit', function(e) {
+    const button = this.querySelector('button[type="submit"]');
+    const originalText = button.innerHTML;
+    
+    button.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Signing in...';
+    button.disabled = true;
+    
+    // Re-enable after 10 seconds as fallback
+    setTimeout(() => {
+        button.innerHTML = originalText;
+        button.disabled = false;
+    }, 10000);
+});
+
+// Focus first input
+document.addEventListener('DOMContentLoaded', function() {
+    const firstInput = document.querySelector('input');
+    if (firstInput) {
+        firstInput.focus();
+    }
+});
+</script>
 {% endblock %}

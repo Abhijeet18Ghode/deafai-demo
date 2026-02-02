@@ -3,27 +3,159 @@
 {% block title %}Home - Sign Language Generator{% endblock %}
 
 {% block content %}
-<div class="row justify-content-center">
-    <div class="col-md-8">
-        <div class="card">
-            <div class="card-header">
-                <h2 class="text-center">Sign Language Generator</h2>
+<div class="max-w-4xl mx-auto">
+    <!-- Hero Section -->
+    <div class="text-center mb-12">
+        <h1 class="text-4xl md:text-6xl font-bold text-gray-900 mb-4">
+            <span class="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                Sign Language
+            </span>
+            <br>
+            Generator
+        </h1>
+        <p class="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
+            Convert your text into beautiful sign language representations. 
+            Perfect for learning fingerspelling and communication.
+        </p>
+    </div>
+
+    <!-- Main Input Card -->
+    <div class="bg-white rounded-2xl shadow-xl border border-gray-200 overflow-hidden mb-12">
+        <div class="bg-gradient-to-r from-blue-600 to-purple-600 px-6 py-4">
+            <h2 class="text-xl font-semibold text-white flex items-center">
+                <i class="fas fa-keyboard mr-3"></i>
+                Enter Your Text
+            </h2>
+        </div>
+        
+        <div class="p-6">
+            <p class="text-gray-600 mb-6">
+                Type any text below and we'll convert each letter into sign language. 
+                Great for fingerspelling practice!
+            </p>
+            
+            <form method="post" action="{% url 'signs:process_text' %}" class="space-y-6">
+                {% csrf_token %}
+                
+                <div>
+                    <label for="text_input" class="block text-sm font-medium text-gray-700 mb-2">
+                        <i class="fas fa-edit mr-2 text-blue-600"></i>
+                        Your Message
+                    </label>
+                    <textarea 
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 resize-none"
+                        id="text_input" 
+                        name="text" 
+                        rows="4" 
+                        placeholder="Type your message here... (e.g., 'Hello World')"
+                        required
+                        maxlength="{{ max_text_length }}"
+                    ></textarea>
+                    <div class="mt-2 flex justify-between items-center">
+                        <p class="text-sm text-gray-500">
+                            <i class="fas fa-info-circle mr-1"></i>
+                            Maximum {{ max_text_length }} characters. Only letters and spaces are converted to signs.
+                        </p>
+                        <span id="char-count" class="text-sm text-gray-400">0 / {{ max_text_length }}</span>
+                    </div>
+                </div>
+                
+                <button type="submit" class="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold py-4 px-6 rounded-lg hover:from-blue-700 hover:to-purple-700 transform hover:scale-[1.02] transition-all duration-200 shadow-lg">
+                    <i class="fas fa-hands mr-2"></i>
+                    Generate Signs
+                    <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="grid md:grid-cols-3 gap-8 mb-12">
+        <div class="text-center p-6 bg-white rounded-xl shadow-lg border border-gray-200 hover:shadow-xl transition-shadow duration-300">
+            <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fas fa-mobile-alt text-2xl text-blue-600"></i>
             </div>
-            <div class="card-body">
-                <p class="text-center">Enter text below to convert it to sign language representations.</p>
-                <form method="post" action="{% url 'signs:process_text' %}">
-                    {% csrf_token %}
-                    <div class="mb-3">
-                        <label for="text_input" class="form-label">Enter your text:</label>
-                        <textarea class="form-control" id="text_input" name="text" rows="4" 
-                                  placeholder="Type your message here..." required></textarea>
-                    </div>
-                    <div class="d-grid">
-                        <button type="submit" class="btn btn-primary btn-lg">Generate Signs</button>
-                    </div>
-                </form>
+            <h3 class="text-lg font-semibold text-gray-900 mb-2">Mobile Friendly</h3>
+            <p class="text-gray-600 text-sm">
+                Works perfectly on all devices - phone, tablet, or desktop.
+            </p>
+        </div>
+        
+        <div class="text-center p-6 bg-white rounded-xl shadow-lg border border-gray-200 hover:shadow-xl transition-shadow duration-300">
+            <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fas fa-bolt text-2xl text-green-600"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-gray-900 mb-2">Instant Results</h3>
+            <p class="text-gray-600 text-sm">
+                Get immediate sign language conversion for any text input.
+            </p>
+        </div>
+        
+        <div class="text-center p-6 bg-white rounded-xl shadow-lg border border-gray-200 hover:shadow-xl transition-shadow duration-300">
+            <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fas fa-graduation-cap text-2xl text-purple-600"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-gray-900 mb-2">Learn & Practice</h3>
+            <p class="text-gray-600 text-sm">
+                Perfect tool for learning fingerspelling and sign language.
+            </p>
+        </div>
+    </div>
+
+    <!-- How it Works -->
+    <div class="bg-gray-50 rounded-2xl p-8 text-center">
+        <h3 class="text-2xl font-bold text-gray-900 mb-6">How It Works</h3>
+        <div class="grid md:grid-cols-3 gap-6">
+            <div class="flex flex-col items-center">
+                <div class="w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-lg mb-3">1</div>
+                <h4 class="font-semibold text-gray-900 mb-2">Type Your Text</h4>
+                <p class="text-gray-600 text-sm">Enter any word or sentence you want to convert</p>
+            </div>
+            <div class="flex flex-col items-center">
+                <div class="w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-lg mb-3">2</div>
+                <h4 class="font-semibold text-gray-900 mb-2">Generate Signs</h4>
+                <p class="text-gray-600 text-sm">Click the button to convert each letter to sign language</p>
+            </div>
+            <div class="flex flex-col items-center">
+                <div class="w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-lg mb-3">3</div>
+                <h4 class="font-semibold text-gray-900 mb-2">Learn & Practice</h4>
+                <p class="text-gray-600 text-sm">View the signs and practice fingerspelling</p>
             </div>
         </div>
     </div>
 </div>
+
+<script>
+// Character counter
+document.getElementById('text_input').addEventListener('input', function() {
+    const maxLength = {{ max_text_length }};
+    const currentLength = this.value.length;
+    const counter = document.getElementById('char-count');
+    
+    counter.textContent = `${currentLength} / ${maxLength}`;
+    
+    if (currentLength > maxLength * 0.8) {
+        counter.className = 'text-sm text-orange-500 font-medium';
+    } else if (currentLength > maxLength * 0.9) {
+        counter.className = 'text-sm text-red-500 font-medium';
+    } else {
+        counter.className = 'text-sm text-gray-400';
+    }
+});
+
+// Form validation and loading state
+document.querySelector('form').addEventListener('submit', function(e) {
+    const button = this.querySelector('button[type="submit"]');
+    const originalText = button.innerHTML;
+    
+    button.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Processing...';
+    button.disabled = true;
+    
+    // Re-enable after 10 seconds as fallback
+    setTimeout(() => {
+        button.innerHTML = originalText;
+        button.disabled = false;
+    }, 10000);
+});
+</script>
 {% endblock %}
