@@ -1,0 +1,366 @@
+<style>
+/* ===== GLASSMORPHISM STYLES ===== */
+.glass-card-signup {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(25px) saturate(180%);
+    -webkit-backdrop-filter: blur(25px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 
+        0 8px 32px 0 rgba(31, 38, 135, 0.2),
+        0 16px 64px 0 rgba(14, 165, 233, 0.1),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.6),
+        inset 0 -1px 0 0 rgba(255, 255, 255, 0.3);
+}
+
+.glass-card-video {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(25px) saturate(180%);
+    -webkit-backdrop-filter: blur(25px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 
+        0 8px 32px 0 rgba(31, 38, 135, 0.2),
+        0 16px 64px 0 rgba(217, 70, 239, 0.1),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.6),
+        inset 0 -1px 0 0 rgba(255, 255, 255, 0.3);
+}
+
+.glass-inner-signup {
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: 1.5rem;
+}
+
+.glass-feature-card {
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(15px) saturate(150%);
+    -webkit-backdrop-filter: blur(15px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 
+        0 4px 16px rgba(0, 0, 0, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-feature-card:hover {
+    background: rgba(255, 255, 255, 0.5);
+    border-color: rgba(255, 255, 255, 0.7);
+    box-shadow: 
+        0 8px 24px rgba(0, 0, 0, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.glass-icon {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 
+        0 4px 12px rgba(0, 0, 0, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* ===== SIGN LANGUAGE HAND ANIMATIONS ===== */
+.sign-hand {
+    position: absolute;
+    font-size: 4rem;
+    opacity: 0.12;
+    animation: float-sign 25s infinite ease-in-out;
+    filter: blur(1px);
+}
+
+.sign-a { top: 5%; left: 3%; animation-delay: 0s; animation-duration: 20s; }
+.sign-b { top: 15%; right: 8%; animation-delay: 2s; animation-duration: 22s; }
+.sign-c { top: 25%; left: 12%; animation-delay: 4s; animation-duration: 24s; }
+.sign-d { top: 35%; right: 15%; animation-delay: 1s; animation-duration: 21s; }
+.sign-e { top: 45%; left: 5%; animation-delay: 3s; animation-duration: 23s; }
+.sign-f { top: 55%; right: 10%; animation-delay: 5s; animation-duration: 25s; }
+.sign-g { top: 65%; left: 8%; animation-delay: 2.5s; animation-duration: 19s; }
+.sign-h { top: 75%; right: 12%; animation-delay: 4.5s; animation-duration: 26s; }
+.sign-i { top: 85%; left: 15%; animation-delay: 1.5s; animation-duration: 20s; }
+.sign-j { top: 90%; right: 5%; animation-delay: 3.5s; animation-duration: 22s; }
+
+@keyframes float-sign {
+    0%, 100% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+    }
+    25% {
+        transform: translateY(-40px) translateX(20px) rotate(10deg);
+    }
+    50% {
+        transform: translateY(-80px) translateX(-20px) rotate(-10deg);
+    }
+    75% {
+        transform: translateY(-40px) translateX(20px) rotate(5deg);
+    }
+}
+
+/* ===== GRADIENT ORBS ===== */
+.gradient-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    animation: morph 15s infinite ease-in-out;
+}
+
+.orb-1 {
+    width: 400px;
+    height: 400px;
+    top: -150px;
+    right: -150px;
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.3), rgba(217, 70, 239, 0.3));
+    animation-delay: 0s;
+}
+
+.orb-2 {
+    width: 350px;
+    height: 350px;
+    bottom: -100px;
+    left: -100px;
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(14, 165, 233, 0.2));
+    animation-delay: 3s;
+}
+
+.orb-3 {
+    width: 300px;
+    height: 300px;
+    top: 40%;
+    left: 60%;
+    background: linear-gradient(135deg, rgba(217, 70, 239, 0.2), rgba(34, 197, 94, 0.2));
+    animation-delay: 6s;
+}
+
+.orb-4 {
+    width: 250px;
+    height: 250px;
+    top: 60%;
+    right: 20%;
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.2), rgba(239, 68, 68, 0.2));
+    animation-delay: 9s;
+}
+
+@keyframes morph {
+    0%, 100% {
+        transform: scale(1) translate(0, 0);
+        opacity: 0.4;
+    }
+    33% {
+        transform: scale(1.3) translate(30px, -30px);
+        opacity: 0.2;
+    }
+    66% {
+        transform: scale(0.8) translate(-30px, 30px);
+        opacity: 0.3;
+    }
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes slide-up {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-slide-up {
+    animation: slide-up 0.6s ease-out;
+}
+
+@keyframes rotate-slow {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.animate-rotate-slow {
+    animation: rotate-slow 20s linear infinite;
+}
+
+@keyframes scale-pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+.animate-scale-pulse {
+    animation: scale-pulse 2s ease-in-out infinite;
+}
+
+@keyframes text-shimmer {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+.animate-text-shimmer {
+    background: linear-gradient(90deg, #0ea5e9, #d946ef, #22c55e, #0ea5e9);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: text-shimmer 5s ease infinite;
+}
+
+@keyframes glow-border {
+    0%, 100% {
+        box-shadow: 0 0 20px rgba(14, 165, 233, 0.3), 0 0 40px rgba(217, 70, 239, 0.2);
+    }
+    50% {
+        box-shadow: 0 0 40px rgba(14, 165, 233, 0.5), 0 0 80px rgba(217, 70, 239, 0.3);
+    }
+}
+
+.animate-glow-border {
+    animation: glow-border 3s ease-in-out infinite;
+}
+
+@keyframes bounce-gentle {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+.animate-bounce-gentle {
+    animation: bounce-gentle 2s ease-in-out infinite;
+}
+
+@keyframes bounce-gentle {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+.animate-bounce-gentle {
+    animation: bounce-gentle 2s ease-in-out infinite;
+}
+
+@keyframes pulse-slow {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.animate-pulse-slow {
+    animation: pulse-slow 2s ease-in-out infinite;
+}
+
+@keyframes wiggle {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+    25% {
+        transform: rotate(-10deg);
+    }
+    75% {
+        transform: rotate(10deg);
+    }
+}
+
+.animate-wiggle {
+    animation: wiggle 1s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    10%, 30% {
+        transform: scale(1.1);
+    }
+    20%, 40% {
+        transform: scale(1);
+    }
+}
+
+.animate-heartbeat {
+    animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+@keyframes spin-slow {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.animate-spin-slow {
+    animation: spin-slow 3s linear infinite;
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in {
+    animation: fade-in 0.6s ease-out both;
+}
+
+.hover-lift-gentle {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hover-lift-gentle:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+}
+
+/* Mobile optimizations */
+@media (max-width: 767px) {
+    .sign-hand {
+        font-size: 2rem;
+        opacity: 0.06;
+    }
+    
+    .gradient-orb {
+        filter: blur(40px);
+    }
+    
+    .orb-1 { width: 250px; height: 250px; }
+    .orb-2 { width: 200px; height: 200px; }
+    .orb-3 { width: 180px; height: 180px; }
+    .orb-4 { width: 150px; height: 150px; }
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .sign-hand,
+    .gradient-orb,
+    .animate-rotate-slow,
+    .animate-scale-pulse,
+    .animate-text-shimmer,
+    .animate-glow-border,
+    .animate-bounce-gentle {
+        animation: none;
+    }
+}
+</style>

@@ -1,0 +1,261 @@
+{% extends 'base.html' %}
+
+{% block title %}Registration Successful - Sign Language Generator{% endblock %}
+
+{% block content %}
+<!-- Animated Background -->
+<div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+    <div class="sign-hand sign-a">🤚</div>
+    <div class="sign-hand sign-b">✊</div>
+    <div class="sign-hand sign-c">🤏</div>
+    <div class="sign-hand sign-d">☝️</div>
+    <div class="sign-hand sign-e">✋</div>
+    <div class="sign-hand sign-f">👌</div>
+    <div class="gradient-orb orb-1"></div>
+    <div class="gradient-orb orb-2"></div>
+    <div class="gradient-orb orb-3"></div>
+</div>
+
+<!-- Success Content -->
+<div class="min-h-screen flex items-center justify-center relative z-10">
+    <div class="max-w-md mx-auto text-center">
+        <!-- Success Animation -->
+        <div class="mb-8 animate-scale-in">
+            <div class="inline-block relative">
+                <!-- Success Circle -->
+                <div class="w-32 h-32 bg-gradient-to-r from-green-400 to-green-600 rounded-full flex items-center justify-center mx-auto mb-6 animate-success-circle">
+                    <i class="fas fa-check text-white text-6xl animate-check-mark"></i>
+                </div>
+                <!-- Confetti Animation -->
+                <div class="confetti-container">
+                    <div class="confetti confetti-1">🎉</div>
+                    <div class="confetti confetti-2">✨</div>
+                    <div class="confetti confetti-3">🎊</div>
+                    <div class="confetti confetti-4">⭐</div>
+                    <div class="confetti confetti-5">💫</div>
+                    <div class="confetti confetti-6">🌟</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Success Card -->
+        <div class="glass-card-signup rounded-3xl shadow-2xl border border-white/30 overflow-hidden p-8 animate-fade-in-up">
+            <div class="glass-inner-signup p-8 rounded-2xl">
+                <!-- Success Message -->
+                <h1 class="text-3xl md:text-4xl font-bold mb-4">
+                    <span class="bg-gradient-to-r from-green-500 to-blue-600 bg-clip-text text-transparent">
+                        Welcome, {{ username }}!
+                    </span>
+                </h1>
+                
+                <p class="text-xl text-slate-700 mb-6">
+                    🎉 Your account has been created successfully!
+                </p>
+                
+                <div class="bg-green-50/80 backdrop-blur-sm border border-green-200/50 rounded-2xl p-6 mb-6">
+                    <div class="flex items-start">
+                        <i class="fas fa-check-circle text-green-600 text-2xl mt-1 mr-4"></i>
+                        <div class="text-left">
+                            <h3 class="font-semibold text-green-800 mb-2">Account Created</h3>
+                            <ul class="text-sm text-green-700 space-y-1">
+                                <li>✅ Email verified</li>
+                                <li>✅ Account activated</li>
+                                <li>✅ Welcome email sent</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Countdown Timer -->
+                <div class="mb-6">
+                    <div class="inline-flex items-center px-6 py-3 bg-blue-50/80 backdrop-blur-sm border border-blue-200/50 rounded-full">
+                        <i class="fas fa-clock mr-2 text-blue-600"></i>
+                        <span class="text-blue-700 font-medium">
+                            Redirecting to login in <span id="countdown" class="font-bold text-blue-600">5</span> seconds...
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Manual Login Button -->
+                <div class="space-y-4">
+                    <a href="{% url 'signs:login' %}" class="block w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white font-bold py-4 px-6 rounded-2xl hover:from-blue-700 hover:to-purple-700 transform hover:scale-105 transition-all duration-300 shadow-xl">
+                        <i class="fas fa-sign-in-alt mr-2"></i>
+                        Login Now
+                    </a>
+                    
+                    <a href="{% url 'signs:home' %}" class="block text-slate-600 hover:text-slate-800 transition-colors">
+                        <i class="fas fa-home mr-1"></i>
+                        Go to Home
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Next Steps -->
+        <div class="mt-8 text-center">
+            <div class="inline-flex items-center px-6 py-3 glass-badge rounded-full text-slate-700 border border-white/40 shadow-lg">
+                <i class="fas fa-info-circle mr-2 text-blue-500"></i>
+                <span class="text-sm font-medium">You can now login and start using the app!</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% include 'registration/signup_styles.html' %}
+
+<style>
+/* Success Animation Styles */
+@keyframes scale-in {
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.animate-scale-in {
+    animation: scale-in 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes success-circle {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.animate-success-circle {
+    animation: success-circle 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes check-mark {
+    0% {
+        transform: scale(0) rotate(-45deg);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.2) rotate(0deg);
+    }
+    100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+.animate-check-mark {
+    animation: check-mark 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s both;
+}
+
+/* Confetti Animation */
+.confetti-container {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 200px;
+    pointer-events: none;
+}
+
+.confetti {
+    position: absolute;
+    font-size: 2rem;
+    animation: confetti-fall 2s ease-out forwards;
+}
+
+.confetti-1 { left: 10%; animation-delay: 0.1s; }
+.confetti-2 { left: 25%; animation-delay: 0.2s; }
+.confetti-3 { left: 40%; animation-delay: 0.3s; }
+.confetti-4 { left: 55%; animation-delay: 0.4s; }
+.confetti-5 { left: 70%; animation-delay: 0.5s; }
+.confetti-6 { left: 85%; animation-delay: 0.6s; }
+
+@keyframes confetti-fall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(200px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Countdown pulse */
+#countdown {
+    animation: countdown-pulse 1s ease-in-out infinite;
+}
+
+@keyframes countdown-pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+/* Fade in up */
+@keyframes fade-in-up {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in-up {
+    animation: fade-in-up 0.6s ease-out 0.4s both;
+}
+
+.glass-badge {
+    background: rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    box-shadow: 
+        0 4px 16px rgba(0, 0, 0, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+</style>
+
+<script>
+// Countdown and auto-redirect
+let countdown = 5;
+const countdownElement = document.getElementById('countdown');
+const loginUrl = "{% url 'signs:login' %}";
+
+const timer = setInterval(() => {
+    countdown--;
+    countdownElement.textContent = countdown;
+    
+    if (countdown <= 0) {
+        clearInterval(timer);
+        window.location.href = loginUrl;
+    }
+}, 1000);
+
+// Allow user to cancel auto-redirect by interacting with the page
+document.addEventListener('click', () => {
+    // Don't clear timer if clicking the login button
+    if (event.target.closest('a[href*="login"]')) {
+        return;
+    }
+    // Clear timer on any other click
+    clearInterval(timer);
+    countdownElement.parentElement.innerHTML = '<i class="fas fa-hand-paper mr-2 text-blue-600"></i><span class="text-blue-700 font-medium">Auto-redirect paused</span>';
+});
+</script>
+{% endblock %}

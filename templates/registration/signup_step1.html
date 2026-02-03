@@ -1,0 +1,377 @@
+{% extends 'base.html' %}
+
+{% block title %}Sign Up - Sign Language Generator{% endblock %}
+
+{% block content %}
+<!-- Animated Background with Sign Language Theme -->
+<div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+    <!-- Animated Sign Language Hands -->
+    <div class="sign-hand sign-a">🤚</div>
+    <div class="sign-hand sign-b">✊</div>
+    <div class="sign-hand sign-c">🤏</div>
+    <div class="sign-hand sign-d">☝️</div>
+    <div class="sign-hand sign-e">✋</div>
+    <div class="sign-hand sign-f">👌</div>
+    <div class="sign-hand sign-g">👍</div>
+    <div class="sign-hand sign-h">🤟</div>
+    <div class="sign-hand sign-i">🤙</div>
+    <div class="sign-hand sign-j">✌️</div>
+    
+    <!-- Gradient Orbs -->
+    <div class="gradient-orb orb-1"></div>
+    <div class="gradient-orb orb-2"></div>
+    <div class="gradient-orb orb-3"></div>
+    <div class="gradient-orb orb-4"></div>
+</div>
+
+<!-- Page Header -->
+<div class="text-center mb-12 animate-slide-up relative z-10">
+    <div class="mb-6">
+        <div class="inline-block animate-rotate-slow">
+            <div class="text-8xl animate-scale-pulse">🤟</div>
+        </div>
+    </div>
+    <h1 class="text-4xl md:text-6xl font-display font-bold gradient-text mb-4 animate-text-shimmer">
+        Create Your Account
+    </h1>
+    <p class="text-xl text-slate-600 max-w-2xl mx-auto">
+        Join our community and start your sign language learning journey
+    </p>
+</div>
+
+<!-- Main Content Container -->
+<div class="max-w-7xl mx-auto relative z-10">
+    <div class="grid lg:grid-cols-2 gap-12 items-start">
+        
+        <!-- Demo Video Section -->
+        <div class="order-2 lg:order-1 animate-slide-up hover-lift-gentle" style="animation-delay: 0.2s;">
+            <div class="glass-card-video rounded-3xl p-8 shadow-2xl animate-glow-border">
+                <!-- Video Header -->
+                <div class="text-center mb-8">
+                    <div class="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-r from-primary-500 to-secondary-500 rounded-2xl mb-4 animate-bounce-gentle">
+                        <i class="fas fa-play text-white text-2xl animate-pulse-slow"></i>
+                    </div>
+                    <h2 class="text-2xl md:text-3xl font-display font-bold gradient-text mb-3">
+                        See It In Action
+                    </h2>
+                    <p class="text-slate-600">
+                        Watch how easy it is to convert text to sign language with our platform
+                    </p>
+                </div>
+                
+                <!-- Responsive Video Container -->
+                <div class="relative w-full mb-6">
+                    <!-- Video Aspect Ratio Container (16:9) -->
+                    <div class="relative w-full pb-[56.25%] bg-gradient-to-br from-slate-100 to-slate-200 rounded-2xl overflow-hidden shadow-lg">
+                        <!-- Placeholder for demo video -->
+                        <div class="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-primary-500/10 to-secondary-500/10">
+                            <!-- Video Element -->
+                            <video 
+                                class="absolute inset-0 w-full h-full object-cover rounded-2xl"
+                                controls
+                                poster="/static/images/video-poster.jpg"
+                                preload="metadata"
+                            >
+                                <source src="/media/demo/sign-language-demo.mp4" type="video/mp4">
+                                <source src="/media/demo/sign-language-demo.webm" type="video/webm">
+                                <!-- Fallback content -->
+                                <div class="flex flex-col items-center justify-center h-full text-slate-600">
+                                    <i class="fas fa-video text-6xl mb-4 text-primary-500"></i>
+                                    <h3 class="text-xl font-semibold mb-2">Demo Video</h3>
+                                    <p class="text-center px-4">
+                                        Your browser doesn't support video playback. 
+                                        <a href="/media/demo/sign-language-demo.mp4" class="text-primary-600 hover:underline">
+                                            Download the video
+                                        </a>
+                                    </p>
+                                </div>
+                            </video>
+                            
+                            <!-- Custom Play Button Overlay -->
+                            <div class="absolute inset-0 flex items-center justify-center bg-black/20 opacity-0 hover:opacity-100 transition-opacity duration-300 cursor-pointer" onclick="playVideo(this)">
+                                <div class="w-20 h-20 bg-white/90 rounded-full flex items-center justify-center shadow-lg transform hover:scale-110 transition-transform duration-200">
+                                    <i class="fas fa-play text-primary-600 text-2xl ml-1"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Video Features -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="flex items-center p-4 glass-feature-card rounded-xl hover-lift-gentle animate-fade-in" style="animation-delay: 0.3s;">
+                        <div class="w-10 h-10 bg-gradient-to-r from-accent-500 to-accent-600 rounded-lg flex items-center justify-center mr-3 animate-spin-slow glass-icon">
+                            <i class="fas fa-lightning-bolt text-white text-sm"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-slate-800">Instant Conversion</h4>
+                            <p class="text-sm text-slate-600">Real-time text processing</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center p-4 glass-feature-card rounded-xl hover-lift-gentle animate-fade-in" style="animation-delay: 0.4s;">
+                        <div class="w-10 h-10 bg-gradient-to-r from-primary-500 to-primary-600 rounded-lg flex items-center justify-center mr-3 animate-wiggle glass-icon">
+                            <i class="fas fa-hands text-white text-sm"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-slate-800">Visual Signs</h4>
+                            <p class="text-sm text-slate-600">Clear ASL representations</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center p-4 glass-feature-card rounded-xl hover-lift-gentle animate-fade-in" style="animation-delay: 0.5s;">
+                        <div class="w-10 h-10 bg-gradient-to-r from-secondary-500 to-secondary-600 rounded-lg flex items-center justify-center mr-3 animate-bounce-gentle glass-icon">
+                            <i class="fas fa-mobile-alt text-white text-sm"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-slate-800">Mobile Ready</h4>
+                            <p class="text-sm text-slate-600">Works on any device</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center p-4 glass-feature-card rounded-xl hover-lift-gentle animate-fade-in" style="animation-delay: 0.6s;">
+                        <div class="w-10 h-10 bg-gradient-to-r from-yellow-500 to-orange-500 rounded-lg flex items-center justify-center mr-3 animate-heartbeat glass-icon">
+                            <i class="fas fa-heart text-white text-sm"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-slate-800">Accessible</h4>
+                            <p class="text-sm text-slate-600">Inclusive design</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Registration Form Section -->
+        <div class="order-1 lg:order-2 animate-slide-up" style="animation-delay: 0.4s;">
+            <div class="max-w-md mx-auto lg:max-w-none">
+    <!-- Registration Form -->
+    <div class="glass-card-signup rounded-3xl shadow-2xl border border-white/30 overflow-hidden animate-glow-border">
+        <div class="p-8 glass-inner-signup">
+            <!-- Progress Indicator -->
+            <div class="mb-8">
+                <div class="flex items-center justify-center space-x-2">
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-gradient-to-r from-primary-500 to-secondary-500 rounded-full flex items-center justify-center text-white font-bold">
+                            1
+                        </div>
+                        <span class="ml-2 text-sm font-medium text-slate-700">Details</span>
+                    </div>
+                    <div class="w-16 h-1 bg-gray-300 rounded"></div>
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-gray-300 rounded-full flex items-center justify-center text-gray-600 font-bold">
+                            2
+                        </div>
+                        <span class="ml-2 text-sm font-medium text-gray-500">Verify</span>
+                    </div>
+                </div>
+            </div>
+
+            <form method="post" class="space-y-6">
+                {% csrf_token %}
+                
+                <!-- Username Field -->
+                <div>
+                    <label for="{{ form.username.id_for_label }}" class="block text-sm font-semibold text-slate-800 mb-3">
+                        <i class="fas fa-user mr-2 text-primary-500"></i>
+                        Username
+                    </label>
+                    <input type="text" 
+                           name="username" 
+                           id="{{ form.username.id_for_label }}"
+                           value="{{ form.username.value|default:'' }}"
+                           class="w-full px-4 py-3 bg-white/60 backdrop-blur-md border-2 border-white/50 rounded-xl focus:outline-none focus:border-primary-500 focus:ring-4 focus:ring-primary-500/20 transition-all"
+                           placeholder="Choose a username"
+                           required>
+                    {% if form.username.errors %}
+                        <div class="mt-2 text-sm text-red-600">
+                            {% for error in form.username.errors %}
+                                <p class="flex items-center">
+                                    <i class="fas fa-exclamation-circle mr-2"></i>
+                                    {{ error }}
+                                </p>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                    {% if form.username.help_text %}
+                        <p class="mt-2 text-xs text-slate-500">{{ form.username.help_text }}</p>
+                    {% endif %}
+                </div>
+                
+                <!-- Email Field -->
+                <div>
+                    <label for="{{ form.email.id_for_label }}" class="block text-sm font-semibold text-slate-800 mb-3">
+                        <i class="fas fa-envelope mr-2 text-primary-500"></i>
+                        Email Address
+                    </label>
+                    <input type="email" 
+                           name="email" 
+                           id="{{ form.email.id_for_label }}"
+                           value="{{ form.email.value|default:'' }}"
+                           class="w-full px-4 py-3 bg-white/60 backdrop-blur-md border-2 border-white/50 rounded-xl focus:outline-none focus:border-primary-500 focus:ring-4 focus:ring-primary-500/20 transition-all"
+                           placeholder="Enter your email"
+                           required>
+                    {% if form.email.errors %}
+                        <div class="mt-2 text-sm text-red-600">
+                            {% for error in form.email.errors %}
+                                <p class="flex items-center">
+                                    <i class="fas fa-exclamation-circle mr-2"></i>
+                                    {{ error }}
+                                </p>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                    {% if form.email.help_text %}
+                        <p class="mt-2 text-xs text-slate-500">{{ form.email.help_text }}</p>
+                    {% endif %}
+                </div>
+                
+                <!-- Password Field -->
+                <div>
+                    <label for="{{ form.password1.id_for_label }}" class="block text-sm font-semibold text-slate-800 mb-3">
+                        <i class="fas fa-lock mr-2 text-primary-500"></i>
+                        Password
+                    </label>
+                    <input type="password" 
+                           name="password1" 
+                           id="{{ form.password1.id_for_label }}"
+                           class="w-full px-4 py-3 bg-white/60 backdrop-blur-md border-2 border-white/50 rounded-xl focus:outline-none focus:border-primary-500 focus:ring-4 focus:ring-primary-500/20 transition-all"
+                           placeholder="Create a password"
+                           required>
+                    {% if form.password1.errors %}
+                        <div class="mt-2 text-sm text-red-600">
+                            {% for error in form.password1.errors %}
+                                <p class="flex items-center">
+                                    <i class="fas fa-exclamation-circle mr-2"></i>
+                                    {{ error }}
+                                </p>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                    {% if form.password1.help_text %}
+                        <p class="mt-2 text-xs text-slate-500">{{ form.password1.help_text }}</p>
+                    {% endif %}
+                </div>
+                
+                <!-- Confirm Password Field -->
+                <div>
+                    <label for="{{ form.password2.id_for_label }}" class="block text-sm font-semibold text-slate-800 mb-3">
+                        <i class="fas fa-lock mr-2 text-primary-500"></i>
+                        Confirm Password
+                    </label>
+                    <input type="password" 
+                           name="password2" 
+                           id="{{ form.password2.id_for_label }}"
+                           class="w-full px-4 py-3 bg-white/60 backdrop-blur-md border-2 border-white/50 rounded-xl focus:outline-none focus:border-primary-500 focus:ring-4 focus:ring-primary-500/20 transition-all"
+                           placeholder="Confirm your password"
+                           required>
+                    {% if form.password2.errors %}
+                        <div class="mt-2 text-sm text-red-600">
+                            {% for error in form.password2.errors %}
+                                <p class="flex items-center">
+                                    <i class="fas fa-exclamation-circle mr-2"></i>
+                                    {{ error }}
+                                </p>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                    {% if form.password2.help_text %}
+                        <p class="mt-2 text-xs text-slate-500">{{ form.password2.help_text }}</p>
+                    {% endif %}
+                </div>
+                
+                <!-- Non-field errors -->
+                {% if form.non_field_errors %}
+                    <div class="bg-red-50/80 backdrop-blur-sm border border-red-200/50 rounded-2xl p-4">
+                        <div class="flex items-start">
+                            <i class="fas fa-exclamation-circle text-red-600 mt-1 mr-3"></i>
+                            <div class="text-red-700">
+                                {{ form.non_field_errors }}
+                            </div>
+                        </div>
+                    </div>
+                {% endif %}
+                
+                <!-- Submit Button -->
+                <button type="submit" class="w-full bg-gradient-to-r from-primary-500 to-secondary-500 text-white font-bold py-4 px-6 rounded-2xl hover:from-primary-600 hover:to-secondary-600 transform hover:scale-105 transition-all duration-300 shadow-xl hover:shadow-2xl">
+                    <i class="fas fa-paper-plane mr-2"></i>
+                    Send Verification Code
+                </button>
+            </form>
+            
+            <!-- Login Link -->
+            <div class="mt-8 text-center">
+                <p class="text-slate-600">
+                    Already have an account? 
+                    <a href="{% url 'signs:login' %}" class="text-primary-600 hover:text-primary-700 font-semibold transition-colors">
+                        <i class="fas fa-sign-in-alt mr-1"></i>
+                        Sign in here
+                    </a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% include 'registration/signup_styles.html' %}
+
+<script>
+// Video functionality
+function playVideo(overlay) {
+    const video = overlay.previousElementSibling;
+    if (video && video.tagName === 'VIDEO') {
+        video.play();
+        overlay.style.display = 'none';
+    }
+}
+
+// Form validation
+document.querySelector('form').addEventListener('submit', function(e) {
+    const button = this.querySelector('button[type="submit"]');
+    const originalText = button.innerHTML;
+    
+    button.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Sending code...';
+    button.disabled = true;
+    
+    setTimeout(() => {
+        button.innerHTML = originalText;
+        button.disabled = false;
+    }, 10000);
+});
+
+// Enhanced video controls
+document.addEventListener('DOMContentLoaded', function() {
+    const video = document.querySelector('video');
+    const overlay = document.querySelector('.absolute.inset-0.flex.items-center.justify-center.bg-black\\/20');
+    
+    if (video && overlay) {
+        video.addEventListener('pause', function() {
+            overlay.style.display = 'flex';
+        });
+        
+        video.addEventListener('play', function() {
+            overlay.style.display = 'none';
+        });
+        
+        video.addEventListener('ended', function() {
+            overlay.style.display = 'flex';
+        });
+        
+        video.addEventListener('error', function(e) {
+            console.error('Video error:', e);
+            const container = video.parentElement;
+            container.innerHTML = `
+                <div class="flex flex-col items-center justify-center h-full text-slate-600 p-8">
+                    <i class="fas fa-exclamation-triangle text-6xl mb-4 text-yellow-500"></i>
+                    <h3 class="text-xl font-semibold mb-2">Video Unavailable</h3>
+                    <p class="text-center">
+                        The demo video is currently unavailable. 
+                        <br>Please try again later or contact support.
+                    </p>
+                </div>
+            `;
+        });
+    }
+});
+</script>
+{% endblock %}

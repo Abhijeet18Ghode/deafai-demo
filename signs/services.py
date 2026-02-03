@@ -129,12 +129,13 @@ class SignLookupService:
             return cls.get_placeholder_data(word)
     
     @classmethod
-    def get_signs_for_text(cls, text: str) -> Dict[str, Any]:
+    def get_signs_for_text(cls, text: str, sign_language: str = 'ASL') -> Dict[str, Any]:
         """
         Process text and return comprehensive sign data using letter-by-letter fingerspelling.
         
         Args:
             text: Text string to process
+            sign_language: Sign language type ('ASL' or 'ISL')
             
         Returns:
             Dictionary containing processing results and statistics
@@ -146,14 +147,15 @@ class SignLookupService:
                 'found_signs': 0,
                 'missing_signs': 0,
                 'success_rate': 0.0,
-                'errors': []
+                'errors': [],
+                'sign_language': sign_language
             }
         
         try:
             from .models import Sign
             
-            # Use the Sign model's letter-by-letter processing
-            sign_objects = Sign.get_signs_for_text(text)
+            # Use the Sign model's letter-by-letter processing with language support
+            sign_objects = Sign.get_signs_for_text(text, sign_language)
             
             # Convert Sign objects to data dictionaries
             signs_data = []
@@ -169,6 +171,8 @@ class SignLookupService:
                             'image_url': sign_obj.get_image_url(),
                             'sign_id': sign_obj.id,
                             'has_image': sign_obj.has_valid_image(),
+                            'sign_language': sign_obj.sign_language,
+                            'sign_type': sign_obj.sign_type,
                             'error': None
                         }
                         found_count += 1
@@ -179,19 +183,21 @@ class SignLookupService:
                             'image_url': cls.PLACEHOLDER_IMAGE_URL,
                             'sign_id': None,
                             'has_image': False,
+                            'sign_language': sign_obj.sign_language,
+                            'sign_type': sign_obj.sign_type,
                             'error': 'Sign not found in database'
                         }
-                        errors.append(f"Sign not found for character: {sign_obj.word}")
+                        errors.append(f"Sign not found for character: {sign_obj.word} ({sign_obj.sign_type})")
                     
                     signs_data.append(sign_data)
                     
                 except Exception as e:
                     logger.error(f"Error processing sign object for '{sign_obj.word}': {e}")
-                    signs_data.append(cls.get_placeholder_data(sign_obj.word))
+                    signs_data.append(cls.get_placeholder_data(sign_obj.word, sign_language))
                     errors.append(f"Error processing character: {sign_obj.word}")
             
-            # Calculate statistics
-            total_characters = len([c for c in text if c.isalpha() or c == ' '])
+            # Calculate statistics (count letters, numbers, and spaces)
+            total_characters = len([c for c in text if c.isalnum() or c == ' '])
             missing_signs = total_characters - found_count
             success_rate = (found_count / total_characters) * 100 if total_characters > 0 else 0.0
             
@@ -201,16 +207,17 @@ class SignLookupService:
                 'found_signs': found_count,
                 'missing_signs': missing_signs,
                 'success_rate': round(success_rate, 1),
-                'errors': errors
+                'errors': errors,
+                'sign_language': sign_language
             }
             
         except Exception as e:
-            logger.error(f"Error processing text '{text}': {e}")
+            logger.error(f"Error processing text '{text}' in {sign_language}: {e}")
             # Create placeholder data for each character
             placeholder_signs = []
             for char in text:
-                if char.isalpha() or char == ' ':
-                    placeholder_signs.append(cls.get_placeholder_data(char))
+                if char.isalnum() or char == ' ':
+                    placeholder_signs.append(cls.get_placeholder_data(char, sign_language))
             
             return {
                 'signs': placeholder_signs,
@@ -218,7 +225,8 @@ class SignLookupService:
                 'found_signs': 0,
                 'missing_signs': len(placeholder_signs),
                 'success_rate': 0.0,
-                'errors': [f'System error: {str(e)}']
+                'errors': [f'System error: {str(e)}'],
+                'sign_language': sign_language
             }
     
     @classmethod
@@ -245,16 +253,27 @@ class SignLookupService:
         return availability
     
     @classmethod
-    def get_placeholder_data(cls, word: str) -> Dict[str, Any]:
+    def get_placeholder_data(cls, word: str, sign_language: str = 'ASL') -> Dict[str, Any]:
         """
         Get placeholder data for a missing sign.
         
         Args:
             word: The word that doesn't have a sign
+            sign_language: The sign language type
             
         Returns:
             Dictionary containing placeholder information
         """
+        # Determine sign type
+        if word.isalpha():
+            sign_type = 'letter'
+        elif word.isdigit():
+            sign_type = 'number'
+        elif word == ' ':
+            sign_type = 'space'
+        else:
+            sign_type = 'unknown'
+            
         return {
             'word': word,
             'sign_found': False,
@@ -262,6 +281,8 @@ class SignLookupService:
             'sign_id': None,
             'has_image': False,
             'is_placeholder': True,
+            'sign_language': sign_language,
+            'sign_type': sign_type,
             'error': 'Sign not available'
         }
     

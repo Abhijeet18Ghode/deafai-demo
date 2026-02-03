@@ -3,172 +3,322 @@
 {% block title %}Sign Up - Sign Language Generator{% endblock %}
 
 {% block content %}
-<div class="max-w-md mx-auto">
-    <!-- Header -->
-    <div class="text-center mb-8">
-        <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-2">
-            <span class="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-                Join Us
-            </span>
-        </h1>
-        <p class="text-gray-600">Create your account to get started</p>
-    </div>
+<!-- Animated Background with Sign Language Theme -->
+<div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+    <!-- Animated Sign Language Hands -->
+    <div class="sign-hand sign-a">🤚</div>
+    <div class="sign-hand sign-b">✊</div>
+    <div class="sign-hand sign-c">🤏</div>
+    <div class="sign-hand sign-d">☝️</div>
+    <div class="sign-hand sign-e">✋</div>
+    <div class="sign-hand sign-f">👌</div>
+    <div class="sign-hand sign-g">👍</div>
+    <div class="sign-hand sign-h">🤟</div>
+    <div class="sign-hand sign-i">🤙</div>
+    <div class="sign-hand sign-j">✌️</div>
+    
+    <!-- Gradient Orbs -->
+    <div class="gradient-orb orb-1"></div>
+    <div class="gradient-orb orb-2"></div>
+    <div class="gradient-orb orb-3"></div>
+    <div class="gradient-orb orb-4"></div>
+</div>
 
-    <!-- Signup Card -->
-    <div class="bg-white rounded-2xl shadow-xl border border-gray-200 overflow-hidden">
-        <div class="bg-gradient-to-r from-blue-600 to-purple-600 px-6 py-4">
-            <h2 class="text-xl font-semibold text-white flex items-center justify-center">
-                <i class="fas fa-user-plus mr-2"></i>
-                Sign Up
-            </h2>
+<!-- Page Header -->
+<div class="text-center mb-12 animate-slide-up relative z-10">
+    <div class="mb-6">
+        <div class="inline-block animate-rotate-slow">
+            <div class="text-8xl animate-scale-pulse">🤟</div>
         </div>
+    </div>
+    <h1 class="text-4xl md:text-6xl font-display font-bold gradient-text mb-4 animate-text-shimmer">
+        Join Our Community
+    </h1>
+    <p class="text-xl text-slate-600 max-w-2xl mx-auto">
+        Create your account and start your sign language learning journey today
+    </p>
+</div>
+
+<!-- Main Content Container -->
+<div class="max-w-7xl mx-auto relative z-10">
+    <div class="grid lg:grid-cols-2 gap-12 items-start">
         
-        <div class="p-6">
-            <form method="post" class="space-y-6">
-                {% csrf_token %}
-                
-                <!-- Username Field -->
-                <div>
-                    <label for="{{ form.username.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
-                        <i class="fas fa-user mr-2 text-blue-600"></i>
-                        Username
-                    </label>
-                    {{ form.username }}
-                    {% if form.username.help_text %}
-                        <div class="mt-2 text-sm text-gray-500">
-                            <i class="fas fa-info-circle mr-1"></i>
-                            {{ form.username.help_text }}
-                        </div>
-                    {% endif %}
-                    {% if form.username.errors %}
-                        <div class="mt-2 text-sm text-red-600">
-                            {% for error in form.username.errors %}
-                                <p class="flex items-center">
-                                    <i class="fas fa-exclamation-circle mr-1"></i>
-                                    {{ error }}
-                                </p>
-                            {% endfor %}
-                        </div>
-                    {% endif %}
+        <!-- Demo Video Section -->
+        <div class="order-2 lg:order-1 animate-slide-up hover-lift-gentle" style="animation-delay: 0.2s;">
+            <div class="glass-card-video rounded-3xl p-8 shadow-2xl animate-glow-border">
+                <!-- Video Header -->
+                <div class="text-center mb-8">
+                    <div class="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-r from-primary-500 to-secondary-500 rounded-2xl mb-4 animate-bounce-gentle">
+                        <i class="fas fa-play text-white text-2xl animate-pulse-slow"></i>
+                    </div>
+                    <h2 class="text-2xl md:text-3xl font-display font-bold gradient-text mb-3">
+                        See It In Action
+                    </h2>
+                    <p class="text-slate-600">
+                        Watch how easy it is to convert text to sign language with our platform
+                    </p>
                 </div>
                 
-                <!-- Email Field -->
-                <div>
-                    <label for="{{ form.email.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
-                        <i class="fas fa-envelope mr-2 text-blue-600"></i>
-                        Email Address
-                    </label>
-                    {{ form.email }}
-                    {% if form.email.help_text %}
-                        <div class="mt-2 text-sm text-gray-500">
-                            <i class="fas fa-info-circle mr-1"></i>
-                            {{ form.email.help_text }}
-                        </div>
-                    {% endif %}
-                    {% if form.email.errors %}
-                        <div class="mt-2 text-sm text-red-600">
-                            {% for error in form.email.errors %}
-                                <p class="flex items-center">
-                                    <i class="fas fa-exclamation-circle mr-1"></i>
-                                    {{ error }}
-                                </p>
-                            {% endfor %}
-                        </div>
-                    {% endif %}
-                </div>
-                
-                <!-- Password Field -->
-                <div>
-                    <label for="{{ form.password1.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
-                        <i class="fas fa-lock mr-2 text-blue-600"></i>
-                        Password
-                    </label>
-                    {{ form.password1 }}
-                    {% if form.password1.help_text %}
-                        <div class="mt-2 text-sm text-gray-500">
-                            <i class="fas fa-info-circle mr-1"></i>
-                            {{ form.password1.help_text }}
-                        </div>
-                    {% endif %}
-                    {% if form.password1.errors %}
-                        <div class="mt-2 text-sm text-red-600">
-                            {% for error in form.password1.errors %}
-                                <p class="flex items-center">
-                                    <i class="fas fa-exclamation-circle mr-1"></i>
-                                    {{ error }}
-                                </p>
-                            {% endfor %}
-                        </div>
-                    {% endif %}
-                </div>
-                
-                <!-- Confirm Password Field -->
-                <div>
-                    <label for="{{ form.password2.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
-                        <i class="fas fa-lock mr-2 text-blue-600"></i>
-                        Confirm Password
-                    </label>
-                    {{ form.password2 }}
-                    {% if form.password2.help_text %}
-                        <div class="mt-2 text-sm text-gray-500">
-                            <i class="fas fa-info-circle mr-1"></i>
-                            {{ form.password2.help_text }}
-                        </div>
-                    {% endif %}
-                    {% if form.password2.errors %}
-                        <div class="mt-2 text-sm text-red-600">
-                            {% for error in form.password2.errors %}
-                                <p class="flex items-center">
-                                    <i class="fas fa-exclamation-circle mr-1"></i>
-                                    {{ error }}
-                                </p>
-                            {% endfor %}
-                        </div>
-                    {% endif %}
-                </div>
-                
-                <!-- Non-field errors -->
-                {% if form.non_field_errors %}
-                    <div class="bg-red-50 border border-red-200 rounded-lg p-4">
-                        <div class="flex items-start">
-                            <i class="fas fa-exclamation-circle text-red-600 mt-1 mr-3"></i>
-                            <div class="text-red-700">
-                                {{ form.non_field_errors }}
+                <!-- Responsive Video Container -->
+                <div class="relative w-full mb-6">
+                    <!-- Video Aspect Ratio Container (16:9) -->
+                    <div class="relative w-full pb-[56.25%] bg-gradient-to-br from-slate-100 to-slate-200 rounded-2xl overflow-hidden shadow-lg">
+                        <!-- Placeholder for demo video -->
+                        <div class="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-primary-500/10 to-secondary-500/10">
+                            <!-- Video Element (Replace with actual video) -->
+                            <video 
+                                class="absolute inset-0 w-full h-full object-cover rounded-2xl"
+                                controls
+                                poster="/static/images/video-poster.jpg"
+                                preload="metadata"
+                            >
+                                <source src="/media/demo/sign-language-demo.mp4" type="video/mp4">
+                                <source src="/media/demo/sign-language-demo.webm" type="video/webm">
+                                <!-- Fallback content -->
+                                <div class="flex flex-col items-center justify-center h-full text-slate-600">
+                                    <i class="fas fa-video text-6xl mb-4 text-primary-500"></i>
+                                    <h3 class="text-xl font-semibold mb-2">Demo Video</h3>
+                                    <p class="text-center px-4">
+                                        Your browser doesn't support video playback. 
+                                        <a href="/media/demo/sign-language-demo.mp4" class="text-primary-600 hover:underline">
+                                            Download the video
+                                        </a>
+                                    </p>
+                                </div>
+                            </video>
+                            
+                            <!-- Custom Play Button Overlay -->
+                            <div class="absolute inset-0 flex items-center justify-center bg-black/20 opacity-0 hover:opacity-100 transition-opacity duration-300 cursor-pointer" onclick="playVideo(this)">
+                                <div class="w-20 h-20 bg-white/90 rounded-full flex items-center justify-center shadow-lg transform hover:scale-110 transition-transform duration-200">
+                                    <i class="fas fa-play text-primary-600 text-2xl ml-1"></i>
+                                </div>
                             </div>
                         </div>
                     </div>
-                {% endif %}
+                </div>
                 
-                <!-- Submit Button -->
-                <button type="submit" class="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold py-3 px-6 rounded-lg hover:from-blue-700 hover:to-purple-700 transform hover:scale-[1.02] transition-all duration-200 shadow-lg">
-                    <i class="fas fa-user-plus mr-2"></i>
-                    Create Account
-                </button>
-            </form>
-            
-            <!-- Login Link -->
-            <div class="mt-6 text-center">
-                <p class="text-gray-600">
-                    Already have an account? 
-                    <a href="{% url 'signs:login' %}" class="text-blue-600 hover:text-blue-700 font-medium transition-colors">
-                        <i class="fas fa-sign-in-alt mr-1"></i>
-                        Sign in here
-                    </a>
-                </p>
+                <!-- Video Features -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="flex items-center p-4 glass-feature-card rounded-xl hover-lift-gentle animate-fade-in" style="animation-delay: 0.3s;">
+                        <div class="w-10 h-10 bg-gradient-to-r from-accent-500 to-accent-600 rounded-lg flex items-center justify-center mr-3 animate-spin-slow glass-icon">
+                            <i class="fas fa-lightning-bolt text-white text-sm"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-slate-800">Instant Conversion</h4>
+                            <p class="text-sm text-slate-600">Real-time text processing</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center p-4 glass-feature-card rounded-xl hover-lift-gentle animate-fade-in" style="animation-delay: 0.4s;">
+                        <div class="w-10 h-10 bg-gradient-to-r from-primary-500 to-primary-600 rounded-lg flex items-center justify-center mr-3 animate-wiggle glass-icon">
+                            <i class="fas fa-hands text-white text-sm"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-slate-800">Visual Signs</h4>
+                            <p class="text-sm text-slate-600">Clear ASL representations</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center p-4 glass-feature-card rounded-xl hover-lift-gentle animate-fade-in" style="animation-delay: 0.5s;">
+                        <div class="w-10 h-10 bg-gradient-to-r from-secondary-500 to-secondary-600 rounded-lg flex items-center justify-center mr-3 animate-bounce-gentle glass-icon">
+                            <i class="fas fa-mobile-alt text-white text-sm"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-slate-800">Mobile Ready</h4>
+                            <p class="text-sm text-slate-600">Works on any device</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center p-4 glass-feature-card rounded-xl hover-lift-gentle animate-fade-in" style="animation-delay: 0.6s;">
+                        <div class="w-10 h-10 bg-gradient-to-r from-yellow-500 to-orange-500 rounded-lg flex items-center justify-center mr-3 animate-heartbeat glass-icon">
+                            <i class="fas fa-heart text-white text-sm"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-slate-800">Accessible</h4>
+                            <p class="text-sm text-slate-600">Inclusive design</p>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
-    </div>
-    
-    <!-- Benefits -->
-    <div class="text-center mt-6">
-        <p class="text-gray-500 text-sm flex items-center justify-center">
-            <i class="fas fa-heart mr-1"></i>
-            Join our community and start learning sign language today
-        </p>
+        
+        <!-- Registration Form Section -->
+        <div class="order-1 lg:order-2 animate-slide-up" style="animation-delay: 0.4s;">
+            <div class="max-w-md mx-auto lg:max-w-none">
+
+                <!-- Form Header -->
+                <div class="text-center mb-8">
+                    <div class="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-r from-primary-500 to-secondary-500 rounded-2xl mb-4 animate-rotate-y">
+                        <i class="fas fa-user-plus text-white text-2xl"></i>
+                    </div>
+                    <h2 class="text-2xl md:text-3xl font-display font-bold gradient-text mb-3">
+                        Create Account
+                    </h2>
+                    <p class="text-slate-600">
+                        Join thousands of learners worldwide
+                    </p>
+                </div>
+
+                <!-- Signup Card -->
+                <div class="glass-card-signup rounded-3xl shadow-2xl border border-white/30 overflow-hidden animate-glow-border">
+                    <div class="p-8 glass-inner-signup">
+                        <form method="post" class="space-y-6">
+                            {% csrf_token %}
+                            
+                            <!-- Username Field -->
+                            <div>
+                                <label for="{{ form.username.id_for_label }}" class="block text-sm font-semibold text-slate-800 mb-3">
+                                    <i class="fas fa-user mr-2 text-primary-500"></i>
+                                    Username
+                                </label>
+                                {{ form.username }}
+                                {% if form.username.help_text %}
+                                    <div class="mt-2 text-sm text-slate-500 flex items-start">
+                                        <i class="fas fa-info-circle mr-2 mt-0.5 text-primary-400"></i>
+                                        <span>{{ form.username.help_text }}</span>
+                                    </div>
+                                {% endif %}
+                                {% if form.username.errors %}
+                                    <div class="mt-2 text-sm text-red-600">
+                                        {% for error in form.username.errors %}
+                                            <p class="flex items-center">
+                                                <i class="fas fa-exclamation-circle mr-2"></i>
+                                                {{ error }}
+                                            </p>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                            
+                            <!-- Email Field -->
+                            <div>
+                                <label for="{{ form.email.id_for_label }}" class="block text-sm font-semibold text-slate-800 mb-3">
+                                    <i class="fas fa-envelope mr-2 text-primary-500"></i>
+                                    Email Address
+                                </label>
+                                {{ form.email }}
+                                {% if form.email.help_text %}
+                                    <div class="mt-2 text-sm text-slate-500 flex items-start">
+                                        <i class="fas fa-info-circle mr-2 mt-0.5 text-primary-400"></i>
+                                        <span>{{ form.email.help_text }}</span>
+                                    </div>
+                                {% endif %}
+                                {% if form.email.errors %}
+                                    <div class="mt-2 text-sm text-red-600">
+                                        {% for error in form.email.errors %}
+                                            <p class="flex items-center">
+                                                <i class="fas fa-exclamation-circle mr-2"></i>
+                                                {{ error }}
+                                            </p>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                            
+                            <!-- Password Field -->
+                            <div>
+                                <label for="{{ form.password1.id_for_label }}" class="block text-sm font-semibold text-slate-800 mb-3">
+                                    <i class="fas fa-lock mr-2 text-primary-500"></i>
+                                    Password
+                                </label>
+                                {{ form.password1 }}
+                                {% if form.password1.help_text %}
+                                    <div class="mt-2 text-sm text-slate-500 flex items-start">
+                                        <i class="fas fa-info-circle mr-2 mt-0.5 text-primary-400"></i>
+                                        <span>{{ form.password1.help_text }}</span>
+                                    </div>
+                                {% endif %}
+                                {% if form.password1.errors %}
+                                    <div class="mt-2 text-sm text-red-600">
+                                        {% for error in form.password1.errors %}
+                                            <p class="flex items-center">
+                                                <i class="fas fa-exclamation-circle mr-2"></i>
+                                                {{ error }}
+                                            </p>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                            
+                            <!-- Confirm Password Field -->
+                            <div>
+                                <label for="{{ form.password2.id_for_label }}" class="block text-sm font-semibold text-slate-800 mb-3">
+                                    <i class="fas fa-lock mr-2 text-primary-500"></i>
+                                    Confirm Password
+                                </label>
+                                {{ form.password2 }}
+                                {% if form.password2.help_text %}
+                                    <div class="mt-2 text-sm text-slate-500 flex items-start">
+                                        <i class="fas fa-info-circle mr-2 mt-0.5 text-primary-400"></i>
+                                        <span>{{ form.password2.help_text }}</span>
+                                    </div>
+                                {% endif %}
+                                {% if form.password2.errors %}
+                                    <div class="mt-2 text-sm text-red-600">
+                                        {% for error in form.password2.errors %}
+                                            <p class="flex items-center">
+                                                <i class="fas fa-exclamation-circle mr-2"></i>
+                                                {{ error }}
+                                            </p>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                            
+                            <!-- Non-field errors -->
+                            {% if form.non_field_errors %}
+                                <div class="bg-red-50/80 backdrop-blur-sm border border-red-200/50 rounded-2xl p-4">
+                                    <div class="flex items-start">
+                                        <i class="fas fa-exclamation-circle text-red-600 mt-1 mr-3"></i>
+                                        <div class="text-red-700">
+                                            {{ form.non_field_errors }}
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endif %}
+                            
+                            <!-- Submit Button -->
+                            <button type="submit" class="w-full bg-gradient-to-r from-primary-500 to-secondary-500 text-white font-bold py-4 px-6 rounded-2xl hover:from-primary-600 hover:to-secondary-600 transform hover:scale-105 transition-all duration-300 shadow-xl hover:shadow-2xl animate-glow">
+                                <i class="fas fa-user-plus mr-2"></i>
+                                Create Account
+                            </button>
+                        </form>
+                        
+                        <!-- Login Link -->
+                        <div class="mt-8 text-center">
+                            <p class="text-slate-600">
+                                Already have an account? 
+                                <a href="{% url 'signs:login' %}" class="text-primary-600 hover:text-primary-700 font-semibold transition-colors">
+                                    <i class="fas fa-sign-in-alt mr-1"></i>
+                                    Sign in here
+                                </a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Benefits -->
+                <div class="text-center mt-8">
+                    <div class="inline-flex items-center px-6 py-3 glass-badge rounded-full text-slate-700 border border-white/40 shadow-lg">
+                        <i class="fas fa-heart mr-2 text-red-400 animate-heartbeat"></i>
+                        <span class="text-sm font-medium">Join our community of learners</span>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
 
 <script>
+// Video functionality
+function playVideo(overlay) {
+    const video = overlay.previousElementSibling;
+    if (video && video.tagName === 'VIDEO') {
+        video.play();
+        overlay.style.display = 'none';
+    }
+}
+
 // Form validation and loading state
 document.querySelector('form').addEventListener('submit', function(e) {
     const button = this.querySelector('button[type="submit"]');
@@ -184,33 +334,638 @@ document.querySelector('form').addEventListener('submit', function(e) {
     }, 10000);
 });
 
-// Focus first input
+// Enhanced video controls
 document.addEventListener('DOMContentLoaded', function() {
+    const video = document.querySelector('video');
+    const overlay = document.querySelector('.absolute.inset-0.flex.items-center.justify-center.bg-black\\/20');
+    
+    if (video && overlay) {
+        // Show overlay when video is paused
+        video.addEventListener('pause', function() {
+            overlay.style.display = 'flex';
+        });
+        
+        // Hide overlay when video is playing
+        video.addEventListener('play', function() {
+            overlay.style.display = 'none';
+        });
+        
+        // Handle video end
+        video.addEventListener('ended', function() {
+            overlay.style.display = 'flex';
+        });
+        
+        // Handle video loading
+        video.addEventListener('loadstart', function() {
+            console.log('Video loading started');
+        });
+        
+        video.addEventListener('canplay', function() {
+            console.log('Video can start playing');
+        });
+        
+        // Error handling
+        video.addEventListener('error', function(e) {
+            console.error('Video error:', e);
+            const container = video.parentElement;
+            container.innerHTML = `
+                <div class="flex flex-col items-center justify-center h-full text-slate-600 p-8">
+                    <i class="fas fa-exclamation-triangle text-6xl mb-4 text-yellow-500"></i>
+                    <h3 class="text-xl font-semibold mb-2">Video Unavailable</h3>
+                    <p class="text-center">
+                        The demo video is currently unavailable. 
+                        <br>Please try again later or contact support.
+                    </p>
+                </div>
+            `;
+        });
+    }
+    
+    // Focus first input
     const firstInput = document.querySelector('input');
     if (firstInput) {
         firstInput.focus();
+    }
+    
+    // Smooth scroll to form on mobile when video is clicked
+    const videoContainer = document.querySelector('.glass');
+    if (videoContainer && window.innerWidth < 1024) {
+        videoContainer.addEventListener('click', function() {
+            const form = document.querySelector('form');
+            if (form) {
+                setTimeout(() => {
+                    form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 500);
+            }
+        });
+    }
+});
+
+// Responsive video handling
+window.addEventListener('resize', function() {
+    const video = document.querySelector('video');
+    if (video) {
+        // Pause video on mobile to save bandwidth
+        if (window.innerWidth < 768 && !video.paused) {
+            video.pause();
+        }
     }
 });
 </script>
 
 <style>
-/* Style Django form fields to match Tailwind */
+/* ===== GLASSMORPHISM STYLES ===== */
+.glass-card-signup {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(25px) saturate(180%);
+    -webkit-backdrop-filter: blur(25px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 
+        0 8px 32px 0 rgba(31, 38, 135, 0.2),
+        0 16px 64px 0 rgba(14, 165, 233, 0.1),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.6),
+        inset 0 -1px 0 0 rgba(255, 255, 255, 0.3);
+}
+
+.glass-card-video {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(25px) saturate(180%);
+    -webkit-backdrop-filter: blur(25px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 
+        0 8px 32px 0 rgba(31, 38, 135, 0.2),
+        0 16px 64px 0 rgba(217, 70, 239, 0.1),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.6),
+        inset 0 -1px 0 0 rgba(255, 255, 255, 0.3);
+}
+
+.glass-inner-signup {
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: 1.5rem;
+}
+
+.glass-feature-card {
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(15px) saturate(150%);
+    -webkit-backdrop-filter: blur(15px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 
+        0 4px 16px rgba(0, 0, 0, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-feature-card:hover {
+    background: rgba(255, 255, 255, 0.5);
+    border-color: rgba(255, 255, 255, 0.7);
+    box-shadow: 
+        0 8px 24px rgba(0, 0, 0, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.glass-icon {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 
+        0 4px 12px rgba(0, 0, 0, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Enhanced form field styling */
 input[type="text"], 
 input[type="email"], 
 input[type="password"] {
     width: 100%;
-    padding: 0.75rem 1rem;
-    border: 1px solid #d1d5db;
-    border-radius: 0.5rem;
-    transition: all 0.2s;
+    padding: 1rem 1.25rem;
+    background: rgba(255, 255, 255, 0.6) !important;
+    backdrop-filter: blur(15px) saturate(150%);
+    -webkit-backdrop-filter: blur(15px) saturate(150%);
+    border: 2px solid rgba(255, 255, 255, 0.5) !important;
+    border-radius: 1rem;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+    box-shadow: 
+        0 4px 12px rgba(0, 0, 0, 0.05),
+        inset 0 1px 2px rgba(255, 255, 255, 0.8);
 }
 
 input[type="text"]:focus, 
 input[type="email"]:focus, 
 input[type="password"]:focus {
     outline: none;
-    border-color: #3b82f6;
-    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.5);
+    border-color: rgba(14, 165, 233, 0.7) !important;
+    box-shadow: 
+        0 0 0 4px rgba(14, 165, 233, 0.2),
+        0 8px 24px rgba(14, 165, 233, 0.15),
+        inset 0 1px 2px rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.8) !important;
+    transform: scale(1.02);
+}
+
+input[type="text"]:hover, 
+input[type="email"]:hover, 
+input[type="password"]:hover {
+    border-color: rgba(14, 165, 233, 0.5) !important;
+    background: rgba(255, 255, 255, 0.7) !important;
+    box-shadow: 
+        0 6px 16px rgba(0, 0, 0, 0.08),
+        inset 0 1px 2px rgba(255, 255, 255, 0.85);
+}
+
+/* Glass Button Effect */
+button[type="submit"] {
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.95), rgba(217, 70, 239, 0.95));
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    box-shadow: 
+        0 8px 32px rgba(14, 165, 233, 0.35),
+        0 4px 16px rgba(217, 70, 239, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+button[type="submit"]:hover {
+    background: linear-gradient(135deg, rgba(14, 165, 233, 1), rgba(217, 70, 239, 1));
+    box-shadow: 
+        0 12px 48px rgba(14, 165, 233, 0.45),
+        0 6px 24px rgba(217, 70, 239, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    transform: scale(1.05);
+}
+
+/* Enhanced glass effect */
+.glass {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.glass-badge {
+    background: rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    box-shadow: 
+        0 4px 16px rgba(0, 0, 0, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    transition: all 0.3s ease;
+}
+
+.glass-badge:hover {
+    background: rgba(255, 255, 255, 0.45);
+    transform: translateY(-2px);
+    box-shadow: 
+        0 8px 24px rgba(0, 0, 0, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+/* ===== SIGN LANGUAGE HAND ANIMATIONS ===== */
+.sign-hand {
+    position: absolute;
+    font-size: 4rem;
+    opacity: 0.12;
+    animation: float-sign 25s infinite ease-in-out;
+    filter: blur(1px);
+}
+
+.sign-a { top: 5%; left: 3%; animation-delay: 0s; animation-duration: 20s; }
+.sign-b { top: 15%; right: 8%; animation-delay: 2s; animation-duration: 22s; }
+.sign-c { top: 25%; left: 12%; animation-delay: 4s; animation-duration: 24s; }
+.sign-d { top: 35%; right: 15%; animation-delay: 1s; animation-duration: 21s; }
+.sign-e { top: 45%; left: 5%; animation-delay: 3s; animation-duration: 23s; }
+.sign-f { top: 55%; right: 10%; animation-delay: 5s; animation-duration: 25s; }
+.sign-g { top: 65%; left: 8%; animation-delay: 2.5s; animation-duration: 19s; }
+.sign-h { top: 75%; right: 12%; animation-delay: 4.5s; animation-duration: 26s; }
+.sign-i { top: 85%; left: 15%; animation-delay: 1.5s; animation-duration: 20s; }
+.sign-j { top: 90%; right: 5%; animation-delay: 3.5s; animation-duration: 22s; }
+
+@keyframes float-sign {
+    0%, 100% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+    }
+    25% {
+        transform: translateY(-40px) translateX(20px) rotate(10deg);
+    }
+    50% {
+        transform: translateY(-80px) translateX(-20px) rotate(-10deg);
+    }
+    75% {
+        transform: translateY(-40px) translateX(20px) rotate(5deg);
+    }
+}
+
+/* ===== GRADIENT ORBS ===== */
+.gradient-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    animation: morph 15s infinite ease-in-out;
+}
+
+.orb-1 {
+    width: 400px;
+    height: 400px;
+    top: -150px;
+    right: -150px;
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.3), rgba(217, 70, 239, 0.3));
+    animation-delay: 0s;
+}
+
+.orb-2 {
+    width: 350px;
+    height: 350px;
+    bottom: -100px;
+    left: -100px;
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(14, 165, 233, 0.2));
+    animation-delay: 3s;
+}
+
+.orb-3 {
+    width: 300px;
+    height: 300px;
+    top: 40%;
+    left: 60%;
+    background: linear-gradient(135deg, rgba(217, 70, 239, 0.2), rgba(34, 197, 94, 0.2));
+    animation-delay: 6s;
+}
+
+.orb-4 {
+    width: 250px;
+    height: 250px;
+    top: 60%;
+    right: 20%;
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.2), rgba(239, 68, 68, 0.2));
+    animation-delay: 9s;
+}
+
+@keyframes morph {
+    0%, 100% {
+        transform: scale(1) translate(0, 0);
+        opacity: 0.4;
+    }
+    33% {
+        transform: scale(1.3) translate(30px, -30px);
+        opacity: 0.2;
+    }
+    66% {
+        transform: scale(0.8) translate(-30px, 30px);
+        opacity: 0.3;
+    }
+}
+
+/* ===== TEXT ANIMATIONS ===== */
+@keyframes text-shimmer {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+.animate-text-shimmer {
+    background: linear-gradient(90deg, #0ea5e9, #d946ef, #22c55e, #0ea5e9);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: text-shimmer 5s ease infinite;
+}
+
+/* ===== SCALE PULSE ===== */
+@keyframes scale-pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+.animate-scale-pulse {
+    animation: scale-pulse 2s ease-in-out infinite;
+}
+
+/* ===== ROTATE ANIMATIONS ===== */
+@keyframes rotate-slow {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.animate-rotate-slow {
+    animation: rotate-slow 20s linear infinite;
+}
+
+@keyframes rotate-y {
+    0%, 100% {
+        transform: rotateY(0deg);
+    }
+    50% {
+        transform: rotateY(180deg);
+    }
+}
+
+.animate-rotate-y {
+    animation: rotate-y 3s ease-in-out infinite;
+}
+
+/* ===== BOUNCE GENTLE ===== */
+@keyframes bounce-gentle {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+.animate-bounce-gentle {
+    animation: bounce-gentle 2s ease-in-out infinite;
+}
+
+/* ===== PULSE SLOW ===== */
+@keyframes pulse-slow {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.animate-pulse-slow {
+    animation: pulse-slow 2s ease-in-out infinite;
+}
+
+/* ===== WIGGLE ===== */
+@keyframes wiggle {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+    25% {
+        transform: rotate(-10deg);
+    }
+    75% {
+        transform: rotate(10deg);
+    }
+}
+
+.animate-wiggle {
+    animation: wiggle 1s ease-in-out infinite;
+}
+
+/* ===== HEARTBEAT ===== */
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    10%, 30% {
+        transform: scale(1.1);
+    }
+    20%, 40% {
+        transform: scale(1);
+    }
+}
+
+.animate-heartbeat {
+    animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+/* ===== SPIN SLOW ===== */
+@keyframes spin-slow {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.animate-spin-slow {
+    animation: spin-slow 3s linear infinite;
+}
+
+/* ===== GLOW BORDER ===== */
+@keyframes glow-border {
+    0%, 100% {
+        box-shadow: 0 0 20px rgba(14, 165, 233, 0.3), 0 0 40px rgba(217, 70, 239, 0.2);
+    }
+    50% {
+        box-shadow: 0 0 40px rgba(14, 165, 233, 0.5), 0 0 80px rgba(217, 70, 239, 0.3);
+    }
+}
+
+.animate-glow-border {
+    animation: glow-border 3s ease-in-out infinite;
+}
+
+/* ===== FADE IN ===== */
+@keyframes fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in {
+    animation: fade-in 0.6s ease-out both;
+}
+
+/* ===== HOVER EFFECTS ===== */
+.hover-lift-gentle {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hover-lift-gentle:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+}
+
+/* Video container responsive styling */
+.video-container {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+}
+
+/* Custom video controls styling */
+video::-webkit-media-controls-panel {
+    background: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.8));
+}
+
+video::-webkit-media-controls-play-button {
+    background-color: rgba(14, 165, 233, 0.8);
+    border-radius: 50%;
+}
+
+/* Mobile optimizations */
+@media (max-width: 1023px) {
+    .grid.lg\\:grid-cols-2 {
+        gap: 2rem;
+    }
+    
+    .video-container {
+        margin-bottom: 2rem;
+    }
+    
+    .sign-hand {
+        font-size: 2.5rem;
+        opacity: 0.08;
+    }
+    
+    .gradient-orb {
+        filter: blur(40px);
+    }
+    
+    .orb-1 { width: 250px; height: 250px; }
+    .orb-2 { width: 200px; height: 200px; }
+    .orb-3 { width: 180px; height: 180px; }
+    .orb-4 { width: 150px; height: 150px; }
+}
+
+@media (max-width: 767px) {
+    .pb-\\[56\\.25\\%\\] {
+        padding-bottom: 50%;
+    }
+    
+    input[type="text"], 
+    input[type="email"], 
+    input[type="password"] {
+        padding: 0.875rem 1rem;
+        font-size: 16px;
+    }
+    
+    .sign-hand {
+        font-size: 2rem;
+        opacity: 0.06;
+    }
+}
+
+/* Loading animation for video */
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.video-loading {
+    animation: pulse 2s infinite;
+}
+
+/* Enhanced glass effect */
+.glass {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .sign-hand,
+    .gradient-orb,
+    .animate-wave,
+    .animate-bounce-gentle,
+    .animate-rotate-slow,
+    .animate-rotate-y,
+    .animate-scale-pulse,
+    .animate-wiggle,
+    .animate-heartbeat,
+    .animate-spin-slow,
+    .animate-glow-border,
+    .animate-text-shimmer {
+        animation: none;
+    }
+}
+
+/* Button hover glow */
+button[type="submit"] {
+    position: relative;
+    overflow: hidden;
+}
+
+button[type="submit"]::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+button[type="submit"]:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+/* Input label animation */
+label {
+    transition: all 0.3s ease;
+}
+
+input:focus + label,
+input:not(:placeholder-shown) + label {
+    transform: translateY(-2px);
+    color: #0ea5e9;
 }
 </style>
 {% endblock %}

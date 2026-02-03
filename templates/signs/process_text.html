@@ -3,226 +3,329 @@
 {% block title %}Sign Results - Sign Language Generator{% endblock %}
 
 {% block content %}
-<div class="max-w-6xl mx-auto">
-    {% if processing_successful == True %}
-        <!-- Success Header -->
-        <div class="text-center mb-8">
-            <h1 class="text-3xl md:text-5xl font-bold text-gray-900 mb-4">
-                <i class="fas fa-hands mr-3 text-blue-600"></i>
-                <span class="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-                    Sign Language Results
-                </span>
-            </h1>
-            <p class="text-lg text-gray-600">Your text converted to fingerspelling signs</p>
+{% if processing_successful == True %}
+    <!-- Success Header -->
+    <div class="text-center mb-12 animate-slide-up">
+        <div class="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-r from-accent-500 to-primary-500 rounded-3xl mb-6 animate-bounce-gentle">
+            <i class="fas fa-check text-white text-3xl"></i>
         </div>
+        <h1 class="text-4xl md:text-6xl font-display font-bold gradient-text mb-4">
+            Conversion Complete!
+        </h1>
+        <p class="text-xl text-slate-600 max-w-2xl mx-auto">
+            Your text has been successfully converted to sign language representations
+        </p>
+    </div>
 
-        <!-- System Errors -->
-        {% if has_system_errors %}
-            <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-6">
+    <!-- System Errors -->
+    {% if has_system_errors %}
+        <div class="mb-8 animate-slide-down">
+            <div class="glass border border-yellow-300/50 rounded-2xl p-6">
                 <div class="flex items-start">
-                    <i class="fas fa-exclamation-triangle text-yellow-600 mt-1 mr-3"></i>
-                    <div>
-                        <h3 class="text-yellow-800 font-medium mb-2">System Notices</h3>
-                        <ul class="text-yellow-700 text-sm space-y-1">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-exclamation-triangle text-yellow-500 text-xl"></i>
+                    </div>
+                    <div class="ml-4">
+                        <h3 class="text-lg font-semibold text-slate-800 mb-2">System Notices</h3>
+                        <ul class="space-y-1 text-slate-600">
                             {% for error in system_errors %}
-                                <li>{{ error }}</li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-dot-circle text-yellow-400 text-xs mr-2"></i>
+                                    {{ error }}
+                                </li>
                             {% endfor %}
                         </ul>
                     </div>
                 </div>
             </div>
-        {% endif %}
-        
-        <!-- Input Display -->
-        <div class="bg-white rounded-xl shadow-lg border border-gray-200 p-6 mb-8">
-            <h2 class="text-lg font-semibold text-gray-900 mb-3 flex items-center">
-                <i class="fas fa-quote-left mr-2 text-blue-600"></i>
-                Your Input
-            </h2>
-            <p class="text-xl text-blue-600 font-medium bg-blue-50 rounded-lg p-4">{{ text_input }}</p>
-        </div>
-        
-        <!-- Statistics -->
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-            <div class="bg-white rounded-lg shadow-md border border-gray-200 p-4 text-center hover:shadow-lg transition-shadow">
-                <div class="text-2xl font-bold text-blue-600 mb-1">{{ total_characters }}</div>
-                <div class="text-sm text-gray-600 flex items-center justify-center">
-                    <i class="fas fa-font mr-1"></i>
-                    Characters
-                </div>
-            </div>
-            <div class="bg-white rounded-lg shadow-md border border-gray-200 p-4 text-center hover:shadow-lg transition-shadow">
-                <div class="text-2xl font-bold text-green-600 mb-1">{{ found_signs }}</div>
-                <div class="text-sm text-gray-600 flex items-center justify-center">
-                    <i class="fas fa-check-circle mr-1"></i>
-                    Found
-                </div>
-            </div>
-            <div class="bg-white rounded-lg shadow-md border border-gray-200 p-4 text-center hover:shadow-lg transition-shadow">
-                <div class="text-2xl font-bold text-yellow-600 mb-1">{{ missing_signs }}</div>
-                <div class="text-sm text-gray-600 flex items-center justify-center">
-                    <i class="fas fa-exclamation-circle mr-1"></i>
-                    Missing
-                </div>
-            </div>
-            <div class="bg-white rounded-lg shadow-md border border-gray-200 p-4 text-center hover:shadow-lg transition-shadow">
-                <div class="text-2xl font-bold text-purple-600 mb-1">{{ success_rate }}%</div>
-                <div class="text-sm text-gray-600 flex items-center justify-center">
-                    <i class="fas fa-percentage mr-1"></i>
-                    Success
-                </div>
-            </div>
-        </div>
-        
-        <!-- Signs Display -->
-        <div class="bg-white rounded-xl shadow-lg border border-gray-200 overflow-hidden mb-8">
-            <div class="bg-gradient-to-r from-blue-600 to-purple-600 px-6 py-4">
-                <h2 class="text-xl font-semibold text-white flex items-center">
-                    <i class="fas fa-hands mr-3"></i>
-                    Sign Language Representation
-                </h2>
-            </div>
-            <div class="p-6">
-                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
-                    {% for sign_data in signs_data %}
-                        <div class="bg-gray-50 rounded-lg p-4 text-center hover:bg-gray-100 transition-colors border {% if sign_data.error %}border-yellow-300{% else %}border-gray-200{% endif %} hover:shadow-md">
-                            <div class="mb-3">
-                                <img src="{{ sign_data.image_url }}" 
-                                     alt="Sign for {{ sign_data.word }}" 
-                                     class="w-20 h-20 mx-auto object-contain rounded-lg"
-                                     onerror="this.onerror=null; this.src='/static/images/placeholder.png';">
-                            </div>
-                            
-                            <h3 class="font-bold text-gray-900 mb-2 text-lg">
-                                {% if sign_data.word == ' ' %}
-                                    <i class="fas fa-space-shuttle text-blue-600"></i>
-                                    <div class="text-xs mt-1">SPACE</div>
-                                {% else %}
-                                    {{ sign_data.word }}
-                                {% endif %}
-                            </h3>
-                            
-                            <div class="text-xs">
-                                {% if sign_data.error %}
-                                    <span class="inline-flex items-center px-2 py-1 rounded-full text-yellow-800 bg-yellow-100">
-                                        <i class="fas fa-exclamation-triangle mr-1"></i>
-                                        Error
-                                    </span>
-                                {% elif not sign_data.sign_found %}
-                                    <span class="inline-flex items-center px-2 py-1 rounded-full text-gray-600 bg-gray-200">
-                                        <i class="fas fa-question-circle mr-1"></i>
-                                        Not found
-                                    </span>
-                                {% elif not sign_data.has_image %}
-                                    <span class="inline-flex items-center px-2 py-1 rounded-full text-yellow-800 bg-yellow-100">
-                                        <i class="fas fa-image mr-1"></i>
-                                        No image
-                                    </span>
-                                {% else %}
-                                    <span class="inline-flex items-center px-2 py-1 rounded-full text-green-800 bg-green-100">
-                                        <i class="fas fa-check-circle mr-1"></i>
-                                        Available
-                                    </span>
-                                {% endif %}
-                            </div>
-                        </div>
-                    {% endfor %}
-                </div>
-            </div>
-        </div>
-        
-    {% elif processing_successful == False %}
-        <!-- Error State -->
-        <div class="text-center mb-8">
-            <h1 class="text-3xl md:text-5xl font-bold text-red-600 mb-4">
-                <i class="fas fa-exclamation-triangle mr-3"></i>
-                Processing Error
-            </h1>
-        </div>
-        
-        <div class="bg-{% if system_error %}red{% else %}yellow{% endif %}-50 border border-{% if system_error %}red{% else %}yellow{% endif %}-200 rounded-lg p-6 mb-8">
-            <div class="flex items-start">
-                <i class="fas fa-{% if system_error %}exclamation-circle{% else %}exclamation-triangle{% endif %} text-{% if system_error %}red{% else %}yellow{% endif %}-600 text-xl mt-1 mr-4"></i>
-                <div>
-                    <h2 class="text-{% if system_error %}red{% else %}yellow{% endif %}-800 font-semibold text-lg mb-2">
-                        {% if system_error %}System Error{% else %}Input Error{% endif %}
-                    </h2>
-                    <p class="text-{% if system_error %}red{% else %}yellow{% endif %}-700 mb-4">{{ error_message }}</p>
-                    {% if text_input %}
-                        <div class="border-t border-{% if system_error %}red{% else %}yellow{% endif %}-200 pt-4">
-                            <p class="text-{% if system_error %}red{% else %}yellow{% endif %}-700">
-                                <strong>Your input:</strong> {{ text_input }}
-                            </p>
-                        </div>
-                    {% endif %}
-                    {% if system_error %}
-                        <div class="border-t border-red-200 pt-4 mt-4">
-                            <p class="text-red-600 text-sm">
-                                <i class="fas fa-info-circle mr-1"></i>
-                                This error has been logged. Please try again later.
-                            </p>
-                        </div>
-                    {% endif %}
-                </div>
-            </div>
-        </div>
-        
-    {% else %}
-        <!-- No Input State -->
-        <div class="text-center mb-8">
-            <h1 class="text-3xl md:text-5xl font-bold text-blue-600 mb-4">
-                <i class="fas fa-info-circle mr-3"></i>
-                No Text Provided
-            </h1>
-        </div>
-        
-        <div class="bg-blue-50 border border-blue-200 rounded-lg p-6 mb-8">
-            <div class="flex items-start">
-                <i class="fas fa-lightbulb text-blue-600 text-xl mt-1 mr-4"></i>
-                <div>
-                    <h2 class="text-blue-800 font-semibold text-lg mb-2">Ready to Start</h2>
-                    <p class="text-blue-700">Please enter some text to convert to sign language.</p>
-                </div>
-            </div>
         </div>
     {% endif %}
     
-    <!-- Action Buttons -->
-    <div class="flex flex-wrap justify-center gap-4 mb-8">
-        <a href="{% url 'signs:home' %}" class="inline-flex items-center px-6 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors shadow-lg">
+    <!-- Input Display -->
+    <div class="mb-8 animate-slide-up" style="animation-delay: 0.2s;">
+        <div class="glass rounded-3xl p-8">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center">
+                    <div class="w-12 h-12 bg-gradient-to-r from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center mr-4">
+                        <i class="fas fa-quote-left text-white text-lg"></i>
+                    </div>
+                    <h2 class="text-2xl font-display font-bold text-slate-800">Your Input</h2>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-globe text-primary-500"></i>
+                    <span class="text-lg font-semibold text-primary-600">
+                        {% if sign_language == 'ASL' %}
+                            American Sign Language
+                        {% elif sign_language == 'ISL' %}
+                            Indian Sign Language
+                        {% else %}
+                            {{ sign_language }}
+                        {% endif %}
+                    </span>
+                </div>
+            </div>
+            <div class="bg-white/50 backdrop-blur-sm rounded-2xl p-6 border-2 border-white/30">
+                <p class="text-2xl font-medium text-primary-700 leading-relaxed">{{ text_input }}</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Statistics -->
+    <div class="mb-12 animate-slide-up" style="animation-delay: 0.4s;">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+            <div class="glass rounded-2xl p-6 text-center hover-lift">
+                <div class="w-12 h-12 bg-gradient-to-r from-primary-500 to-primary-600 rounded-xl flex items-center justify-center mx-auto mb-3">
+                    <i class="fas fa-font text-white"></i>
+                </div>
+                <div class="text-3xl font-bold text-primary-600 mb-1">{{ total_characters }}</div>
+                <div class="text-sm font-medium text-slate-600">Characters</div>
+            </div>
+            <div class="glass rounded-2xl p-6 text-center hover-lift">
+                <div class="w-12 h-12 bg-gradient-to-r from-accent-500 to-accent-600 rounded-xl flex items-center justify-center mx-auto mb-3">
+                    <i class="fas fa-check-circle text-white"></i>
+                </div>
+                <div class="text-3xl font-bold text-accent-600 mb-1">{{ found_signs }}</div>
+                <div class="text-sm font-medium text-slate-600">Found</div>
+            </div>
+            <div class="glass rounded-2xl p-6 text-center hover-lift">
+                <div class="w-12 h-12 bg-gradient-to-r from-yellow-500 to-orange-500 rounded-xl flex items-center justify-center mx-auto mb-3">
+                    <i class="fas fa-exclamation-circle text-white"></i>
+                </div>
+                <div class="text-3xl font-bold text-yellow-600 mb-1">{{ missing_signs }}</div>
+                <div class="text-sm font-medium text-slate-600">Missing</div>
+            </div>
+            <div class="glass rounded-2xl p-6 text-center hover-lift">
+                <div class="w-12 h-12 bg-gradient-to-r from-secondary-500 to-secondary-600 rounded-xl flex items-center justify-center mx-auto mb-3">
+                    <i class="fas fa-percentage text-white"></i>
+                </div>
+                <div class="text-3xl font-bold text-secondary-600 mb-1">{{ success_rate }}%</div>
+                <div class="text-sm font-medium text-slate-600">Success</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Signs Display -->
+    <div class="mb-12 animate-slide-up" style="animation-delay: 0.6s;">
+        <div class="glass rounded-3xl p-8">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl md:text-4xl font-display font-bold gradient-text mb-4">
+                    <i class="fas fa-hands mr-3"></i>
+                    Sign Language Representation
+                </h2>
+                <p class="text-lg text-slate-600">Each letter of your message converted to sign language</p>
+            </div>
+            
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
+                {% for sign_data in signs_data %}
+                    <div class="glass rounded-2xl p-6 text-center hover-lift transition-all duration-300 {% if sign_data.error %}border-2 border-yellow-300/50{% endif %}">
+                        <!-- Sign Image -->
+                        <div class="relative mb-4">
+                            <div class="w-24 h-24 mx-auto bg-white/30 rounded-2xl flex items-center justify-center overflow-hidden">
+                                <img src="{{ sign_data.image_url }}" 
+                                     alt="Sign for {{ sign_data.word }}" 
+                                     class="w-full h-full object-contain transition-transform duration-300 hover:scale-110"
+                                     onerror="this.onerror=null; this.src='/static/images/placeholder.png';">
+                            </div>
+                            
+                            <!-- Status Badge -->
+                            <div class="absolute -top-2 -right-2">
+                                {% if sign_data.error %}
+                                    <div class="w-6 h-6 bg-yellow-500 rounded-full flex items-center justify-center">
+                                        <i class="fas fa-exclamation text-white text-xs"></i>
+                                    </div>
+                                {% elif not sign_data.sign_found %}
+                                    <div class="w-6 h-6 bg-gray-400 rounded-full flex items-center justify-center">
+                                        <i class="fas fa-question text-white text-xs"></i>
+                                    </div>
+                                {% elif not sign_data.has_image %}
+                                    <div class="w-6 h-6 bg-orange-500 rounded-full flex items-center justify-center">
+                                        <i class="fas fa-image text-white text-xs"></i>
+                                    </div>
+                                {% else %}
+                                    <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center">
+                                        <i class="fas fa-check text-white text-xs"></i>
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <!-- Letter Label -->
+                        <div class="mb-3">
+                            {% if sign_data.word == ' ' %}
+                                <h3 class="text-lg font-bold text-slate-800 flex items-center justify-center">
+                                    <i class="fas fa-space-shuttle mr-2 text-primary-500"></i>
+                                    SPACE
+                                </h3>
+                            {% elif sign_data.sign_type == 'number' %}
+                                <h3 class="text-2xl font-bold text-slate-800 flex items-center justify-center">
+                                    <i class="fas fa-hashtag mr-2 text-secondary-500 text-lg"></i>
+                                    {{ sign_data.word }}
+                                </h3>
+                            {% else %}
+                                <h3 class="text-2xl font-bold text-slate-800">{{ sign_data.word }}</h3>
+                            {% endif %}
+                            
+                            <!-- Sign Type Badge -->
+                            <div class="mt-2">
+                                {% if sign_data.sign_type == 'letter' %}
+                                    <span class="inline-flex items-center px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">
+                                        <i class="fas fa-font mr-1"></i>
+                                        Letter
+                                    </span>
+                                {% elif sign_data.sign_type == 'number' %}
+                                    <span class="inline-flex items-center px-2 py-1 bg-purple-100 text-purple-800 text-xs rounded-full">
+                                        <i class="fas fa-hashtag mr-1"></i>
+                                        Number
+                                    </span>
+                                {% elif sign_data.sign_type == 'space' %}
+                                    <span class="inline-flex items-center px-2 py-1 bg-gray-100 text-gray-800 text-xs rounded-full">
+                                        <i class="fas fa-space-shuttle mr-1"></i>
+                                        Space
+                                    </span>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <!-- Status Text -->
+                        <div class="text-xs">
+                            {% if sign_data.error %}
+                                <span class="inline-flex items-center px-2 py-1 bg-yellow-100 text-yellow-800 rounded-full">
+                                    <i class="fas fa-exclamation-triangle mr-1"></i>
+                                    {{ sign_data.error }}
+                                </span>
+                            {% elif not sign_data.sign_found %}
+                                <span class="inline-flex items-center px-2 py-1 bg-gray-100 text-gray-600 rounded-full">
+                                    <i class="fas fa-question-circle mr-1"></i>
+                                    Not available
+                                </span>
+                            {% elif not sign_data.has_image %}
+                                <span class="inline-flex items-center px-2 py-1 bg-orange-100 text-orange-600 rounded-full">
+                                    <i class="fas fa-image mr-1"></i>
+                                    Image missing
+                                </span>
+                            {% else %}
+                                <span class="inline-flex items-center px-2 py-1 bg-green-100 text-green-600 rounded-full">
+                                    <i class="fas fa-check-circle mr-1"></i>
+                                    Available
+                                </span>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    
+{% elif processing_successful == False %}
+    <!-- Error State -->
+    <div class="text-center mb-12 animate-slide-up">
+        <div class="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-r from-red-500 to-pink-500 rounded-3xl mb-6">
+            <i class="fas fa-exclamation-triangle text-white text-3xl"></i>
+        </div>
+        <h1 class="text-4xl md:text-6xl font-display font-bold text-red-600 mb-4">
+            Processing Error
+        </h1>
+        <p class="text-xl text-slate-600 max-w-2xl mx-auto mb-8">
+            We encountered an issue while processing your text
+        </p>
+    </div>
+    
+    <div class="glass rounded-3xl p-8 border-2 {% if system_error %}border-red-300/50{% else %}border-yellow-300/50{% endif %}">
+        <div class="flex items-start">
+            <div class="flex-shrink-0">
+                <div class="w-12 h-12 bg-gradient-to-r {% if system_error %}from-red-500 to-red-600{% else %}from-yellow-500 to-yellow-600{% endif %} rounded-2xl flex items-center justify-center">
+                    <i class="fas {% if system_error %}fa-exclamation-circle{% else %}fa-exclamation-triangle{% endif %} text-white"></i>
+                </div>
+            </div>
+            <div class="ml-6">
+                <h2 class="text-2xl font-bold {% if system_error %}text-red-600{% else %}text-yellow-600{% endif %} mb-4">
+                    {% if system_error %}System Error{% else %}Input Error{% endif %}
+                </h2>
+                <p class="text-lg text-slate-700 mb-4">{{ error_message }}</p>
+                {% if text_input %}
+                    <div class="bg-white/50 backdrop-blur-sm rounded-xl p-4 border border-white/30">
+                        <p class="text-sm font-medium text-slate-600 mb-2">Your input:</p>
+                        <p class="text-slate-800">{{ text_input }}</p>
+                    </div>
+                {% endif %}
+                {% if system_error %}
+                    <div class="mt-4 p-4 bg-blue-50 rounded-xl">
+                        <p class="text-sm text-blue-700">
+                            <i class="fas fa-info-circle mr-2"></i>
+                            This error has been logged. Please try again later or contact support if the issue persists.
+                        </p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+{% else %}
+    <!-- No Input State -->
+    <div class="text-center mb-12 animate-slide-up">
+        <div class="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-r from-blue-500 to-blue-600 rounded-3xl mb-6">
+            <i class="fas fa-info-circle text-white text-3xl"></i>
+        </div>
+        <h1 class="text-4xl md:text-6xl font-display font-bold gradient-text mb-4">
+            Ready to Start
+        </h1>
+        <p class="text-xl text-slate-600 max-w-2xl mx-auto mb-8">
+            Enter some text to see the magic of sign language conversion
+        </p>
+    </div>
+    
+    <div class="glass rounded-3xl p-8 text-center">
+        <div class="max-w-md mx-auto">
+            <div class="w-24 h-24 bg-gradient-to-r from-primary-500 to-secondary-500 rounded-3xl flex items-center justify-center mx-auto mb-6 animate-bounce-gentle">
+                <i class="fas fa-lightbulb text-white text-3xl"></i>
+            </div>
+            <h2 class="text-2xl font-bold text-slate-800 mb-4">No Text Provided</h2>
+            <p class="text-slate-600 mb-6">Please enter some text to convert to sign language.</p>
+            <a href="{% url 'signs:home' %}" class="inline-flex items-center px-6 py-3 bg-gradient-to-r from-primary-500 to-secondary-500 text-white font-semibold rounded-2xl hover:from-primary-600 hover:to-secondary-600 transition-all duration-300">
+                <i class="fas fa-arrow-left mr-2"></i>
+                Go Back
+            </a>
+        </div>
+    </div>
+{% endif %}
+
+<!-- Action Buttons -->
+<div class="text-center mt-12 animate-slide-up" style="animation-delay: 0.8s;">
+    <div class="flex flex-wrap justify-center gap-4">
+        <a href="{% url 'signs:home' %}" class="inline-flex items-center px-6 py-3 bg-gradient-to-r from-primary-500 to-secondary-500 text-white font-semibold rounded-2xl hover:from-primary-600 hover:to-secondary-600 transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl">
             <i class="fas fa-home mr-2"></i>
             Try Another Text
         </a>
         
         {% if processing_successful == True %}
-            <button onclick="window.print()" class="inline-flex items-center px-6 py-3 bg-gray-600 text-white font-medium rounded-lg hover:bg-gray-700 transition-colors shadow-lg">
+            <button onclick="window.print()" class="inline-flex items-center px-6 py-3 glass border border-white/30 text-slate-700 font-semibold rounded-2xl hover:bg-white/50 transition-all duration-300">
                 <i class="fas fa-print mr-2"></i>
                 Print Results
             </button>
-            <button onclick="shareResults()" class="inline-flex items-center px-6 py-3 bg-green-600 text-white font-medium rounded-lg hover:bg-green-700 transition-colors shadow-lg">
+            <button onclick="shareResults()" class="inline-flex items-center px-6 py-3 glass border border-white/30 text-slate-700 font-semibold rounded-2xl hover:bg-white/50 transition-all duration-300">
                 <i class="fas fa-share-alt mr-2"></i>
                 Share
             </button>
         {% endif %}
         
         {% if processing_successful == False and system_error %}
-            <button onclick="location.reload()" class="inline-flex items-center px-6 py-3 bg-purple-600 text-white font-medium rounded-lg hover:bg-purple-700 transition-colors shadow-lg">
+            <button onclick="location.reload()" class="inline-flex items-center px-6 py-3 bg-gradient-to-r from-blue-500 to-blue-600 text-white font-semibold rounded-2xl hover:from-blue-600 hover:to-blue-700 transition-all duration-300">
                 <i class="fas fa-redo mr-2"></i>
                 Retry
             </button>
         {% endif %}
     </div>
-    
-    <!-- Character Count Info -->
-    {% if text_input %}
-        <div class="text-center">
-            <p class="text-gray-500 text-sm">
-                <i class="fas fa-info-circle mr-1"></i>
-                Character count: {{ character_count }} / {{ max_text_length }}
-            </p>
-        </div>
-    {% endif %}
 </div>
+
+<!-- Character Count Info -->
+{% if text_input %}
+    <div class="mt-8 text-center animate-slide-up" style="animation-delay: 1s;">
+        <div class="inline-flex items-center px-4 py-2 glass rounded-full text-sm text-slate-600">
+            <i class="fas fa-info-circle mr-2"></i>
+            Character count: {{ character_count }} / {{ max_text_length }}
+        </div>
+    </div>
+{% endif %}
 
 <script>
 // Share functionality
@@ -232,38 +335,61 @@ function shareResults() {
             title: 'Sign Language Generator Results',
             text: 'Check out my sign language conversion: {{ text_input }}',
             url: window.location.href
-        });
+        }).catch(console.error);
     } else {
         // Fallback - copy to clipboard
         navigator.clipboard.writeText(window.location.href).then(() => {
-            alert('Link copied to clipboard!');
+            // Show toast notification
+            const toast = document.createElement('div');
+            toast.className = 'fixed top-4 right-4 z-50 glass border border-white/20 px-6 py-3 rounded-2xl shadow-lg animate-slide-down';
+            toast.innerHTML = `
+                <div class="flex items-center text-green-600">
+                    <i class="fas fa-check-circle mr-2"></i>
+                    Link copied to clipboard!
+                </div>
+            `;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }).catch(() => {
+            alert('Unable to copy link. Please copy the URL manually.');
         });
     }
 }
-
-// Add staggered animation to sign cards
-document.addEventListener('DOMContentLoaded', function() {
-    const signCards = document.querySelectorAll('.grid > div');
-    signCards.forEach((card, index) => {
-        card.style.animationDelay = `${index * 0.1}s`;
-        card.classList.add('animate-fade-in-up');
-    });
-});
 </script>
 
 <style>
+/* Print styles */
 @media print {
-    .bg-gradient-to-r,
-    button,
-    .shadow-lg,
-    .shadow-md {
+    .glass {
+        background: white !important;
+        border: 1px solid #e2e8f0 !important;
+    }
+    
+    button, .hover-lift {
         display: none !important;
     }
     
     .grid {
         grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)) !important;
-        gap: 0.5rem !important;
+        gap: 1rem !important;
     }
+}
+
+/* Enhanced animations */
+.hover-lift:hover {
+    transform: translateY(-4px) scale(1.02);
+}
+
+/* Staggered animations for sign cards */
+.grid > div:nth-child(odd) {
+    animation-delay: 0.1s;
+}
+
+.grid > div:nth-child(even) {
+    animation-delay: 0.2s;
 }
 </style>
 {% endblock %}

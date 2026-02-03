@@ -200,17 +200,19 @@ function initAnimations() {
     const observer = new IntersectionObserver(function(entries) {
         entries.forEach(function(entry) {
             if (entry.isIntersecting) {
-                entry.target.classList.add('animate-fade-in-up');
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
                 observer.unobserve(entry.target);
             }
         });
     }, observerOptions);
 
-    // Observe elements that should animate
-    const animateElements = document.querySelectorAll('.bg-white, .glass, [class*="bg-gradient"]');
+    // Only observe elements that are specifically marked for animation
+    const animateElements = document.querySelectorAll('.animate-on-scroll');
     animateElements.forEach(function(el, index) {
         el.style.opacity = '0';
         el.style.transform = 'translateY(30px)';
+        el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
         
         setTimeout(() => {
             observer.observe(el);
@@ -258,7 +260,7 @@ function initAccessibility() {
 
 // Performance Optimizations
 function initPerformance() {
-    // Lazy load images
+    // Lazy load images - only for images specifically marked for lazy loading
     const images = document.querySelectorAll('img[data-src]');
     const imageObserver = new IntersectionObserver(function(entries) {
         entries.forEach(function(entry) {
@@ -278,8 +280,8 @@ function initPerformance() {
         imageObserver.observe(img);
     });
 
-    // Preload critical resources
-    const criticalImages = document.querySelectorAll('img[src*="sign"]');
+    // Preload critical resources - don't affect existing images
+    const criticalImages = document.querySelectorAll('img[src*="sign"]:not([data-src])');
     criticalImages.forEach(function(img) {
         const link = document.createElement('link');
         link.rel = 'preload';

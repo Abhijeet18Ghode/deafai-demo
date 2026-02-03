@@ -1,8 +1,8 @@
-# Design Document: Sign Language Generator
+# Design Document: Multi-Language Sign Language Generator
 
 ## Overview
 
-The Sign Language Generator is a Django web application that provides text-to-sign conversion functionality for deaf and hard-of-hearing users. The system follows Django's Model-View-Template (MVT) architecture pattern and uses SQLite3 as the default database. The application emphasizes simplicity, accessibility, and ease of deployment suitable for a diploma project.
+The Sign Language Generator is a Django web application that provides multi-language text-to-sign conversion functionality for deaf and hard-of-hearing users. The system supports American Sign Language (ASL), Indian Sign Language (ISL), and number signs, following Django's Model-View-Template (MVT) architecture pattern with SQLite3 as the default database. The application emphasizes accessibility, multi-language support, and ease of deployment suitable for a diploma project.
 
 ## Architecture
 
@@ -57,24 +57,31 @@ graph TB
 **Models**:
 ```python
 class Sign(models.Model):
-    word = models.CharField(max_length=100, unique=True)
+    word = models.CharField(max_length=100, unique=False)  # Changed: no longer unique
+    language_type = models.CharField(max_length=10, choices=[('ASL', 'American Sign Language'), ('ISL', 'Indian Sign Language'), ('NUMBER', 'Number Signs')])
     image = models.ImageField(upload_to='signs/')
     created_at = models.DateTimeField(auto_now_add=True)
+    
+    class Meta:
+        unique_together = ['word', 'language_type']  # Unique combination
+        ordering = ['language_type', 'word']
 ```
 
 **Key interfaces**:
-- `Sign.objects.get(word__iexact=word)`: Case-insensitive word lookup
+- `Sign.objects.filter(word__iexact=word, language_type=lang)`: Language-specific lookup
 - `Sign.get_image_url()`: Returns URL for sign image
-- Admin interface for managing signs
+- `Sign.get_signs_for_text(text, language_type)`: Multi-language text processing
+- Admin interface for managing signs by language type
 
-### 3. Text Processing Component
+### 3. Multi-Language Text Processing Component
 
-**Purpose**: Processes user input and converts to sign representations
+**Purpose**: Processes user input and converts to sign representations based on selected language
 
 **Key functions**:
-- `process_text(text)`: Splits text into words and validates input
-- `get_signs_for_words(words)`: Retrieves sign objects for word list
-- Input validation and sanitization
+- `process_text(text, language_type)`: Validates input and splits into characters/numbers
+- `get_signs_for_text(text, language_type)`: Retrieves language-specific sign objects
+- `validate_supported_characters(text)`: Checks for letters, numbers, and spaces
+- Input validation and sanitization with number support
 
 ### 4. Web Interface Component
 
@@ -104,26 +111,74 @@ Uses Django's built-in `User` model with fields:
 ### Sign Model
 ```python
 class Sign(models.Model):
-    word = models.CharField(max_length=100, unique=True, db_index=True)
+    word = models.CharField(max_length=100, db_index=True)  # Letter, number, or special character
+    language_type = models.CharField(
+        max_length=10, 
+        choices=[
+            ('ASL', 'American Sign Language'),
+            ('ISL', 'Indian Sign Language'), 
+            ('NUMBER', 'Number Signs')
+        ],
+        db_index=True
+    )
     image = models.ImageField(upload_to='signs/')
     created_at = models.DateTimeField(auto_now_add=True)
     
     class Meta:
-        ordering = ['word']
+        unique_together = ['word', 'language_type']
+        ordering = ['language_type', 'word']
+        indexes = [
+            models.Index(fields=['word', 'language_type']),
+        ]
     
     def __str__(self):
-        return self.word
+        if self.word == ' ':
+            return f'SPACE ({self.language_type})'
+        return f'{self.word} ({self.language_type})'
     
     def get_image_url(self):
         if self.image:
             return self.image.url
         return '/static/images/placeholder.png'
+    
+    @classmethod
+    def get_signs_for_text(cls, text, language_type='ASL'):
+        """Convert text to individual character signs for fingerspelling in specified language."""
+        signs = []
+        for char in text.upper():
+            if char.isalpha():
+                # Look for letter in specified language
+                try:
+                    sign = cls.objects.get(word=char, language_type=language_type)
+                    signs.append(sign)
+                except cls.DoesNotExist:
+                    # Create placeholder
+                    placeholder_sign = cls(word=char, language_type=language_type, image=None)
+                    signs.append(placeholder_sign)
+            elif char.isdigit():
+                # Look for number sign
+                try:
+                    sign = cls.objects.get(word=char, language_type='NUMBER')
+                    signs.append(sign)
+                except cls.DoesNotExist:
+                    placeholder_sign = cls(word=char, language_type='NUMBER', image=None)
+                    signs.append(placeholder_sign)
+            elif char == ' ':
+                # Space handling
+                try:
+                    space_sign = cls.objects.get(word=' ', language_type=language_type)
+                    signs.append(space_sign)
+                except cls.DoesNotExist:
+                    space_sign = cls(word=' ', language_type=language_type, image=None)
+                    signs.append(space_sign)
+        return signs
 ```
 
 **Database schema considerations**:
-- `word` field indexed for fast lookups
-- `image` field stores file path, actual images in media directory
-- SQLite3 handles all database operations efficiently for small to medium datasets
+- `word` and `language_type` fields indexed for fast lookups
+- `unique_together` constraint ensures no duplicate signs per language
+- Support for ASL, ISL, and NUMBER language types
+- Efficient querying with composite indexes
 
 ## URL Structure
 
@@ -155,9 +210,21 @@ static/
 ```
 media/
 └── signs/
-    ├── hello.png
-    ├── goodbye.png
-    └── thank_you.png
+    ├── ASL/                    # American Sign Language
+    │   ├── Sign_language_A.png
+    │   ├── Sign_language_B.png
+    │   └── ... (A-Z)
+    ├── ISL/                    # Indian Sign Language
+    │   ├── A.png
+    │   ├── B.png
+    │   └── ... (A-Z)
+    ├── No_Signs/               # Number Signs
+    │   ├── Sign_language_0.png
+    │   ├── Sign_language_1.png
+    │   └── ... (0-10)
+    └── signs/                  # SVG versions
+        ├── Sign_language_A.svg
+        └── ... (A-Z, SPACE)
 ```
 
 **Configuration**:
@@ -175,33 +242,41 @@ Before defining the correctness properties, I need to analyze the acceptance cri
 *For any* valid user registration data (username, email, password), the system should create a new user account, allow authentication with those credentials, and reject authentication with incorrect credentials.
 **Validates: Requirements 1.2, 1.4, 1.5**
 
-### Property 2: Input Validation and Processing
-*For any* text input, the system should validate it according to character and length limits, process valid inputs for sign conversion, and provide appropriate error messages for invalid inputs.
-**Validates: Requirements 2.2, 2.3, 2.4, 2.5**
+### Property 2: Multi-Language Input Validation and Processing
+*For any* text input containing letters and numbers, the system should validate it according to character and length limits, process valid inputs for sign conversion in the selected language (ASL/ISL), handle numbers with number signs, and provide appropriate error messages for invalid inputs.
+**Validates: Requirements 2.1, 2.2, 2.3, 3.2, 3.3, 3.4, 3.5, 3.6**
 
-### Property 3: Sign Lookup and Display
-*For any* word in a text input, the system should either retrieve and display the corresponding sign image from the database or display a placeholder, maintaining the original word order in the output.
-**Validates: Requirements 3.1, 3.2, 3.3, 3.4, 3.5**
+### Property 3: Multi-Language Sign Lookup and Display
+*For any* character (letter/number) in a text input, the system should either retrieve and display the corresponding sign image from the database in the selected language or display a placeholder, maintaining the original character order and handling language-specific representations.
+**Validates: Requirements 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7**
 
-### Property 4: Data Persistence and Retrieval
-*For any* sign stored in the database, the system should persist the word-image association, support case-insensitive lookup, and maintain metadata integrity.
-**Validates: Requirements 4.1, 4.3, 4.4**
+### Property 4: Multi-Language Data Persistence and Retrieval
+*For any* sign stored in the database, the system should persist the character-image-language association, support case-insensitive lookup within language types, and maintain metadata integrity across ASL, ISL, and NUMBER categories.
+**Validates: Requirements 5.1, 5.3, 5.4, 5.6**
 
-### Property 5: Session Lifecycle Management
-*For any* user session, the system should create secure sessions upon authentication, expire sessions after timeout periods, and properly invalidate sessions upon logout.
-**Validates: Requirements 6.1, 6.2, 6.3**
+### Property 5: Language Selection and Session Management
+*For any* user session, the system should create secure sessions upon authentication, store language preferences (ASL/ISL), expire sessions after timeout periods, properly invalidate sessions upon logout, and maintain language selection throughout the session.
+**Validates: Requirements 7.1, 7.2, 7.3, 7.6, 7.7**
 
-### Property 6: Error Handling and User Feedback
-*For any* error condition (system errors, missing images, validation failures), the system should display user-friendly messages, provide appropriate fallbacks, and log errors while maintaining privacy.
-**Validates: Requirements 7.1, 7.3, 7.4, 7.5**
+### Property 6: Multi-Language Error Handling and User Feedback
+*For any* error condition (system errors, missing images, validation failures, language switching failures), the system should display user-friendly messages, provide appropriate fallbacks, handle language-specific errors, and log errors while maintaining privacy.
+**Validates: Requirements 8.1, 8.3, 8.4, 8.5, 8.6, 8.7**
 
-### Property 7: Image Format Support
-*For any* supported image format (PNG, JPG), the system should successfully store and retrieve sign images without data corruption.
-**Validates: Requirements 4.2**
+### Property 7: Multi-Format Image Support
+*For any* supported image format (PNG, JPG, SVG) across different sign languages, the system should successfully store and retrieve sign images without data corruption, maintaining format integrity across ASL, ISL, and number signs.
+**Validates: Requirements 5.2**
 
-### Property 8: Session Security
-*For any* active session, the system should validate session tokens and protect against session hijacking attempts.
-**Validates: Requirements 6.5**
+### Property 8: Session Security with Language Preferences
+*For any* active session, the system should validate session tokens, protect against session hijacking attempts, and securely maintain language preferences without exposing them to security vulnerabilities.
+**Validates: Requirements 7.5**
+
+### Property 9: Language Switching Consistency
+*For any* language switch operation (ASL ↔ ISL), the system should maintain text input, re-process all characters with the new language, update all displayed signs consistently, and handle cases where signs don't exist in the target language.
+**Validates: Requirements 2.5, 4.7**
+
+### Property 10: Number Sign Integration
+*For any* numeric input (0-9), the system should correctly identify numbers, retrieve appropriate number sign representations, display them consistently with letter signs, and handle missing number signs gracefully.
+**Validates: Requirements 3.4, 4.3, 8.7**
 
 ## Error Handling
 

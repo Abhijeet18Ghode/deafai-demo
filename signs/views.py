@@ -51,10 +51,14 @@ class HomeView(LoginRequiredMixin, TemplateView):
     login_url = '/login/'
     
     def get_context_data(self, **kwargs):
-        """Add text processing limits to context."""
+        """Add text processing limits and available languages to context."""
         context = super().get_context_data(**kwargs)
         context.update({
             'max_text_length': TextProcessor.MAX_TEXT_LENGTH,
+            'available_languages': [
+                {'code': 'ASL', 'name': 'American Sign Language'},
+                {'code': 'ISL', 'name': 'Indian Sign Language'}
+            ]
         })
         return context
 
@@ -67,8 +71,18 @@ class ProcessTextView(LoginRequiredMixin, TemplateView):
         """Add text processing results to context."""
         context = super().get_context_data(**kwargs)
         
-        # Get text from GET or POST parameters
+        # Get text and sign language from GET or POST parameters
         text_input = self.request.GET.get('text', '') or self.request.POST.get('text', '')
+        sign_language = self.request.GET.get('sign_language') or self.request.POST.get('sign_language')
+        
+        # Handle the case where sign_language might be None
+        if not sign_language:
+            sign_language = 'ASL'
+        
+        # Validate sign language
+        if sign_language not in ['ASL', 'ISL']:
+            sign_language = 'ASL'
+            sign_language = 'ASL'
         
         if text_input:
             try:
@@ -81,6 +95,7 @@ class ProcessTextView(LoginRequiredMixin, TemplateView):
                         logger.error("Database connection failed during text processing")
                         context.update({
                             'text_input': text_input,
+                            'sign_language': sign_language,
                             'processing_successful': False,
                             'error_message': 'We are experiencing technical difficulties. Please try again later.',
                             'words': [],
@@ -89,13 +104,14 @@ class ProcessTextView(LoginRequiredMixin, TemplateView):
                         })
                     else:
                         # Look up signs for the text using letter-by-letter processing
-                        sign_results = SignLookupService.get_signs_for_text(text_input)
+                        sign_results = SignLookupService.get_signs_for_text(text_input, sign_language)
                         
                         # Check for any system errors in the results
                         system_errors = [error for error in sign_results.get('errors', []) if 'System error' in error]
                         
                         context.update({
                             'text_input': text_input,
+                            'sign_language': sign_language,
                             'signs_data': sign_results['signs'],
                             'total_characters': sign_results['total_characters'],
                             'found_signs': sign_results['found_signs'],
@@ -109,6 +125,7 @@ class ProcessTextView(LoginRequiredMixin, TemplateView):
                 else:
                     context.update({
                         'text_input': text_input,
+                        'sign_language': sign_language,
                         'processing_successful': False,
                         'error_message': error_message,
                         'words': [],
@@ -119,6 +136,7 @@ class ProcessTextView(LoginRequiredMixin, TemplateView):
                 logger.error(f"Database error during text processing: {e}")
                 context.update({
                     'text_input': text_input,
+                    'sign_language': sign_language,
                     'processing_successful': False,
                     'error_message': 'We are experiencing database issues. Please try again later.',
                     'words': [],
@@ -129,6 +147,7 @@ class ProcessTextView(LoginRequiredMixin, TemplateView):
                 logger.error(f"Unexpected error during text processing: {e}")
                 context.update({
                     'text_input': text_input,
+                    'sign_language': sign_language,
                     'processing_successful': False,
                     'error_message': 'An unexpected error occurred. Please try again.',
                     'words': [],
@@ -138,6 +157,7 @@ class ProcessTextView(LoginRequiredMixin, TemplateView):
         else:
             context.update({
                 'text_input': '',
+                'sign_language': sign_language,
                 'processing_successful': None,
                 'error_message': None,
                 'words': [],
@@ -145,10 +165,14 @@ class ProcessTextView(LoginRequiredMixin, TemplateView):
                 'system_error': False
             })
         
-        # Add text processing limits for the template
+        # Add text processing limits and available languages for the template
         context.update({
             'max_text_length': TextProcessor.MAX_TEXT_LENGTH,
-            'character_count': TextProcessor.get_character_count(text_input)
+            'character_count': TextProcessor.get_character_count(text_input),
+            'available_languages': [
+                {'code': 'ASL', 'name': 'American Sign Language'},
+                {'code': 'ISL', 'name': 'Indian Sign Language'}
+            ]
         })
         
         return context

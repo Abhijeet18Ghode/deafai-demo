@@ -3,27 +3,49 @@
 {% block title %}Login - Sign Language Generator{% endblock %}
 
 {% block content %}
-<div class="max-w-md mx-auto">
-    <!-- Header -->
-    <div class="text-center mb-8">
+<!-- Animated Background -->
+<div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+    <!-- Floating Hand Gestures -->
+    <div class="floating-hand hand-1">👋</div>
+    <div class="floating-hand hand-2">🤟</div>
+    <div class="floating-hand hand-3">✋</div>
+    <div class="floating-hand hand-4">👌</div>
+    <div class="floating-hand hand-5">🤙</div>
+    <div class="floating-hand hand-6">✌️</div>
+    
+    <!-- Animated Circles -->
+    <div class="animated-circle circle-1"></div>
+    <div class="animated-circle circle-2"></div>
+    <div class="animated-circle circle-3"></div>
+</div>
+
+<div class="max-w-md mx-auto relative z-10">
+    <!-- Header with Animation -->
+    <div class="text-center mb-8 animate-fade-in-down">
+        <div class="mb-6 relative">
+            <div class="inline-block animate-bounce-slow">
+                <div class="text-7xl mb-4 animate-wave">👋</div>
+            </div>
+        </div>
         <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-2">
-            <span class="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+            <span class="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent animate-gradient">
                 Welcome Back
             </span>
         </h1>
         <p class="text-gray-600">Sign in to your account</p>
     </div>
 
-    <!-- Login Card -->
-    <div class="bg-white rounded-2xl shadow-xl border border-gray-200 overflow-hidden">
-        <div class="bg-gradient-to-r from-blue-600 to-purple-600 px-6 py-4">
-            <h2 class="text-xl font-semibold text-white flex items-center justify-center">
+    <!-- Login Card with Animation -->
+    <div class="glass-card rounded-2xl shadow-2xl border border-white/30 overflow-hidden animate-fade-in-up hover-lift">
+        <div class="bg-gradient-to-r from-blue-600 to-purple-600 px-6 py-4 relative overflow-hidden">
+            <div class="absolute inset-0 bg-white/10 backdrop-blur-sm"></div>
+            <h2 class="text-xl font-semibold text-white flex items-center justify-center relative z-10">
                 <i class="fas fa-user-circle mr-2"></i>
                 Login
             </h2>
         </div>
         
-        <div class="p-6">
+        <div class="p-6 glass-inner">
             <form method="post" class="space-y-6">
                 {% csrf_token %}
                 
@@ -86,6 +108,13 @@
                     </div>
                 {% endif %}
                 
+                <!-- Forgot Password Link -->
+                <div class="text-right">
+                    <a href="{% url 'signs:forgot_password' %}" class="text-sm text-blue-600 hover:text-blue-700 transition-colors">
+                        Forgot password?
+                    </a>
+                </div>
+                
                 <!-- Submit Button -->
                 <button type="submit" class="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold py-3 px-6 rounded-lg hover:from-blue-700 hover:to-purple-700 transform hover:scale-[1.02] transition-all duration-200 shadow-lg">
                     <i class="fas fa-sign-in-alt mr-2"></i>
@@ -139,4 +168,6 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 </script>
+
+{% include 'registration/login_styles.html' %}
 {% endblock %}
